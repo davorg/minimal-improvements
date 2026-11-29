@@ -109,7 +109,7 @@ file "docs/_docs/18-history.md" => "CHANGELOG.md" do |t|
     # Remove H1
     changelog = File.read(t.prerequisites.first)
       .gsub(/^# [^\n]*$/m, "")
-      .gsub(/\(#(\d+)\)$/m, "[#\\1](https://github.com/mmistakes/minimal-mistakes/issues/\\1)")
+      .gsub(/\(#(\d+)\)$/m, "[#\\1](https://github.com/davorg/minimal-improvements/issues/\\1)")
       .strip
     f.write changelog
     f.puts ""
