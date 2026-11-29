@@ -559,3 +559,11 @@ body {
     }
   }
 }
+
+/* Historical WordPress comments */
+.wordpress-comment {
+  margin: 1em 0;
+  padding: 0.75em 0;
+  border-top: 1px solid $border-color;
+  overflow-wrap: break-word;
+}
