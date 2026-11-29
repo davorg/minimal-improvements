@@ -119,7 +119,9 @@ end
 
 COPYRIGHT_LINES = [
   "Minimal Improvements Jekyll Theme #{package_json["version"]} by Dave Cross",
-  "Based on Minimal Mistakes, Copyright 2013-2025 Michael Rose - mademistakes.com | @mmistakes",
+  "Based on Minimal Mistakes",
+  "Copyright 2013-#{Time.now.year} Michael Rose - mademistakes.com | @mmistakes",
+  "Copyright 2024-#{Time.now.year} iBug - ibugone.com | @iBug",
   "Modifications Copyright 2026-#{[2026, Time.now.year].max} Dave Cross",
   "Free for personal and commercial use under the MIT license",
   "https://github.com/davorg/minimal-improvements/blob/main/LICENSE",
