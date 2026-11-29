@@ -1,0 +1,31 @@
+{% assign wp_id = page.wordpress_id | append: "" %}
+{% assign comments = site.data.comments[wp_id] %}
+
+{% if comments and comments.size > 0 %}
+  <h2>Comments ({{ comments.size }})</h2>
+
+  <p>
+    These comments were originally published on the
+    WordPress version of this site.
+  </p>
+
+  {% for comment in comments %}
+    {% assign depth = comment.depth | default: 0 | at_most: 5 %}
+    <article class="wordpress-comment"
+             id="comment-{{ comment.id | escape }}"
+             style="margin-inline-start: {{ depth | times: 1.5 }}em">
+
+      <h4>{{ comment.author | escape }}</h4>
+
+      <p>
+        <small>
+          {{ comment.date | date: "%-d %B %Y at %H:%M" }}
+        </small>
+      </p>
+
+      <div class="wordpress-comment-content">
+        {{ comment.content | escape | newline_to_br }}
+      </div>
+    </article>
+  {% endfor %}
+{% endif %}
