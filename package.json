@@ -1,23 +1,23 @@
 {
-  "name": "minimal-mistakes",
+  "name": "minimal-improvements",
   "private": true,
-  "version": "4.27.3",
-  "description": "Minimal Mistakes 2 column Jekyll theme.",
+  "version": "0.1.0",
+  "description": "Minimal Improvements Jekyll theme.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mmistakes/minimal-mistakes.git"
+    "url": "https://github.com/davorg/minimal-improvements.git"
   },
   "keywords": [
     "jekyll",
     "theme",
     "minimal"
   ],
-  "author": "Michael Rose",
+  "author": "Dave Cross; based on Minimal Mistakes by Michael Rose",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/mmistakes/minimal-mistakes/issues"
+    "url": "https://github.com/davorg/minimal-improvements/issues"
   },
-  "homepage": "https://mmistakes.github.io/minimal-mistakes/",
+  "homepage": "https://github.com/davorg/minimal-improvements",
   "engines": {
     "node": ">= 0.10.0"
   },
