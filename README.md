@@ -2,20 +2,22 @@
 
 Minimal Improvements is an independently developed fork of [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes), the flexible Jekyll theme created by Michael Rose.
 
-Initially based on the upstream 4.27.3 development tree, it began as part of the migration of [Perl Hacks](https://perlhacks.com/) from WordPress to Jekyll using [wp2jekyll](https://github.com/davorg/wp2jekyll). The aim is to retain the strengths of Minimal Mistakes while introducing incremental improvements, initially for migrated WordPress sites and eventually for more general use.
+Initially based on the upstream 4.27.3 development tree, and now incorporating all upstream changes through Minimal Mistakes 4.28.1, it began as part of the migration of [Perl Hacks](https://perlhacks.com/) from WordPress to Jekyll using [wp2jekyll](https://github.com/davorg/wp2jekyll). The aim is to retain the strengths of Minimal Mistakes while introducing incremental improvements, initially for migrated WordPress sites and eventually for more general use.
 
 ## Installation
 
 Use the remote theme method with Jekyll and the `jekyll-remote-theme` and `jekyll-include-cache` plugins installed and enabled:
 
 ```yaml
-remote_theme: davorg/minimal-improvements@main
+remote_theme: davorg/minimal-improvements@v0.2.0
 plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
 ```
 
-Keep any other plugins your site needs. Remove an existing `theme:` or competing `remote_theme:` setting. The main branch is currently a development version; independent versioned releases are planned, beginning with v0.1.0.
+Keep any other plugins your site needs. Remove an existing `theme:` or competing `remote_theme:` setting. The main branch is currently a development version.
+
+Versioned releases are available from the [GitHub releases page](https://github.com/davorg/minimal-improvements/releases). We recommend pinning your site to a specific release rather than tracking the development branch (`main`).
 
 Most existing Minimal Mistakes configuration and layouts remain applicable. See the [upstream documentation](https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/). A separate RubyGems package is not yet provided.
 
