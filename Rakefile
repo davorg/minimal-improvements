@@ -46,7 +46,7 @@ task :preview do
     "destination"   => base.join('test/_site').to_s,
     "force_polling" => false,
     "serving"       => true,
-    "theme"         => "minimal-mistakes-jekyll"
+    "theme"         => "minimal-improvements-jekyll"
   }
 
   options = Jekyll.configuration(options)
@@ -118,10 +118,11 @@ file "docs/_docs/18-history.md" => "CHANGELOG.md" do |t|
 end
 
 COPYRIGHT_LINES = [
-  "Minimal Mistakes Jekyll Theme #{package_json["version"]} by Michael Rose",
-  "Copyright 2013-#{Time.now.year} Michael Rose - mademistakes.com | @mmistakes",
+  "Minimal Improvements Jekyll Theme #{package_json["version"]} by Dave Cross",
+  "Based on Minimal Mistakes, Copyright 2013-2025 Michael Rose - mademistakes.com | @mmistakes",
+  "Modifications Copyright 2026-#{[2026, Time.now.year].max} Dave Cross",
   "Free for personal and commercial use under the MIT license",
-  "https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE",
+  "https://github.com/davorg/minimal-improvements/blob/main/LICENSE",
 ]
 
 COPYRIGHT_FILES = [
@@ -184,7 +185,7 @@ task :watch_js do
   end
 end
 
-task :version => ["docs/_data/theme.yml", "README.md", "docs/_pages/home.md"]
+task :version => ["docs/_data/theme.yml"]
 
 file "docs/_data/theme.yml" => "package.json" do |t|
   theme = { "version" => package_json["version"] }
@@ -194,18 +195,6 @@ file "docs/_data/theme.yml" => "package.json" do |t|
   end
 end
 
-file "README.md" => "package.json" do |t|
-  content = File.read(t.name)
-  content = content.gsub(/(mmistakes\/minimal-mistakes@)[\d.]+/, '\1' + package_json["version"])
-  File.write(t.name, content)
-end
-
-file "docs/_pages/home.md" => "package.json" do |t|
-  content = File.read(t.name)
-  content = content.gsub(/(\breleases\/tag\/|Latest release v)[\d.]+/, '\1' + package_json["version"])
-  File.write(t.name, content)
-end
-
 task :gem do
-  sh 'gem build minimal-mistakes-jekyll.gemspec'
+  sh 'gem build minimal-improvements-jekyll.gemspec'
 end
