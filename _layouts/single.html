@@ -66,7 +66,7 @@ layout: default
     </div>
 
     {% if site.comments.provider and page.comments %}
-      {% if jekyll.environment == 'production' %}
+      {% if jekyll.environment == 'production' or site.comments.provider == 'wordpress' %}
         {% include comments.html %}
       {% else %}
         <p>
