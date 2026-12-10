@@ -13,6 +13,7 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ### Fixed
 
+- Explicitly depend on `bigdecimal` so Liquid loads on Ruby 3.4 and later.
 - Documentation installation examples now reference Minimal Improvements releases.
 - The documentation site now uses the local Minimal Improvements theme.
 

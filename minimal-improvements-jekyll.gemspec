@@ -18,6 +18,8 @@ Gem::Specification.new do |spec|
   end
 
   spec.add_runtime_dependency "jekyll", ">= 3.7", "< 5.0"
+  # Liquid 4 requires this, but Ruby 3.4+ no longer bundles it by default.
+  spec.add_runtime_dependency "bigdecimal", ">= 1.3", "< 5"
   spec.add_runtime_dependency "jekyll-paginate", "~> 1.1"
   spec.add_runtime_dependency "jekyll-sitemap", "~> 1.3"
   spec.add_runtime_dependency "jekyll-gist", "~> 1.5"

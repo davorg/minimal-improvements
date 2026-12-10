@@ -5,7 +5,7 @@ permalink: "/docs/history/"
 excerpt: Change log of enhancements and bug fixes made to the theme.
 sidebar:
   nav: docs
-last_modified_at: '2026-12-10T13:18:42+00:00'
+last_modified_at: '2026-12-10T13:20:26+00:00'
 toc: false
 ---
 
@@ -28,6 +28,7 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ### Fixed
 
+- Explicitly depend on `bigdecimal` so Liquid loads on Ruby 3.4 and later.
 - Documentation installation examples now reference Minimal Improvements releases.
 - The documentation site now uses the local Minimal Improvements theme.
 
