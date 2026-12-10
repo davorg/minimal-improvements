@@ -9,7 +9,7 @@ Initially based on the upstream 4.27.3 development tree, and now incorporating a
 Use the remote theme method with Jekyll and the `jekyll-remote-theme` and `jekyll-include-cache` plugins installed and enabled:
 
 ```yaml
-remote_theme: davorg/minimal-improvements@v0.2.0
+remote_theme: davorg/minimal-improvements@v0.3.0
 plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
@@ -35,6 +35,37 @@ Imported posts and pages should have `comments: true` and a numeric `wordpress_i
 The theme displays these comments with their original IDs, dates and reply indentation (capped at five levels). It works in local previews as well as production. Comment HTML is deliberately escaped until safe HTML sanitisation is available. No new comment submission mechanism is provided by this provider. Existing Minimal Mistakes providers, including custom, remain available.
 
 When migrating an existing site, remove any local comments include that overrides the theme's implementation and any redundant WordPress comment CSS.
+
+## Raw HTML sidebar blocks
+
+Add an `html` field to an existing sidebar block to embed adverts, forms or other
+HTML without Markdown processing:
+
+```yaml
+sidebar:
+  - title: "Adverts"
+    html: |
+      <iframe title="ALI book advert" src="https://ads.davecross.co.uk/client/alisow" style="width: 90%; aspect-ratio: 16 / 7; border: 0;"></iframe>
+```
+
+Set this in a page's front matter, or under `defaults[].values` in `_config.yml`
+to share it across pages. Page-specific `sidebar` lists replace the default;
+`sidebar: []` removes the blocks on that page. Blocks also work with
+`author_profile: false`. See the [sidebar documentation](docs/_docs/10-layouts.md#raw-html-sidebar-blocks)
+for a complete defaults example. Liquid expressions inside `html` are not
+evaluated.
+
+To load an HTML file instead, save it as `_includes/adverts.html` in your site
+and reference it with `include`:
+
+```yaml
+sidebar:
+  - title: "Adverts"
+    include: adverts.html
+```
+
+Included files can also contain Liquid code. If a block has both `html` and
+`include`, the inline HTML appears first, followed by the included file.
 
 ## Development and contributions
 

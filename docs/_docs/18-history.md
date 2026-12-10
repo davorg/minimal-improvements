@@ -5,7 +5,7 @@ permalink: "/docs/history/"
 excerpt: Change log of enhancements and bug fixes made to the theme.
 sidebar:
   nav: docs
-last_modified_at: '2026-11-29T16:07:53+00:00'
+last_modified_at: '2026-12-10T13:18:42+00:00'
 toc: false
 ---
 
@@ -18,6 +18,18 @@ toc: false
 For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https://github.com/davorg/minimal-improvements/blob/main/CHANGELOG.upstream.md).
 
 ## Unreleased
+
+## 0.3.0 - 2026-12-10
+
+### Added
+
+- HTML sidebar blocks via optional `html` and `include` fields for inline HTML
+  or files from `_includes`, including iframe embeds.
+
+### Fixed
+
+- Documentation installation examples now reference Minimal Improvements releases.
+- The documentation site now uses the local Minimal Improvements theme.
 
 ## 0.2.0 - 2026-11-29
 

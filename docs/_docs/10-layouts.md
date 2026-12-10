@@ -7,7 +7,7 @@ single_layout_gallery:
     alt: "single layout with header example"
   - image_path: /assets/images/mm-layout-single-meta.png
     alt: "single layout with comments and related posts"
-last_modified_at: 2020-08-30T21:27:40-04:00
+last_modified_at: 2026-12-10
 toc: true
 toc_label: "Included Layouts"
 toc_icon: "columns"
@@ -642,6 +642,8 @@ Blocks of content can be added by using the following under `sidebar`:
 | **image**     | Image path placed in `/images/` folder or an external URL. |
 | **image_alt** | Alternate description for image.                           |
 | **text**      | Text. Markdown is allowed.                                 |
+| **html**      | Raw HTML, output without Markdown processing or escaping.  |
+| **include**   | File path relative to `_includes`; Liquid is supported.     |
 
 Multiple blocks can also be added by following the example below:
 
@@ -664,6 +666,60 @@ sidebar:
 {: .notice--info}
 
 For more advanced customization, create `_includes/sidebar-custom.html` in your site. Its contents are included at the bottom of the sidebar on every page, after the author profile, YAML-defined blocks, and navigation menu. This follows the same pattern as [`head/custom.html`](#custom-head-tags) and `author-profile-custom-links.html`.
+
+### Raw HTML sidebar blocks
+
+Use `html` for iframe adverts, subscription forms or other embeds. For example,
+add this to a page's front matter:
+
+```yaml
+sidebar:
+  - title: "Adverts"
+    html: |
+      <iframe title="ALI book advert" src="https://ads.davecross.co.uk/client/alisow" style="width: 90%; aspect-ratio: 16 / 7; border: 0;"></iframe>
+      <br>
+      <iframe title="Will book advert" src="https://ads.davecross.co.uk/client/willsow" style="width: 90%; aspect-ratio: 16 / 7; border: 0;"></iframe>
+```
+
+To use the same blocks across the site, set `sidebar` under front matter defaults
+in `_config.yml`:
+
+```yaml
+defaults:
+  - scope:
+      path: ""
+    values:
+      sidebar:
+        - title: "Adverts"
+          html: |
+            <iframe title="ALI book advert" src="https://ads.davecross.co.uk/client/alisow" style="width: 90%; aspect-ratio: 16 / 7; border: 0;"></iframe>
+```
+
+Merge this into your existing defaults. Add `type: posts` to the scope to limit
+the default to posts, or scope by path for home and archive pages. A page's own
+`sidebar` list replaces the default; use `sidebar: []` to remove the blocks on
+that page. The author profile is controlled separately by `author_profile`.
+
+Blocks appear in list order below the author profile when it is enabled. They
+also render with `author_profile: false`. On smaller screens they appear above
+the main content. Use flexible embed widths, as shown above, to fit the sidebar
+at each screen size. HTML is output as supplied; Liquid expressions inside the
+`html` string are not evaluated.
+
+To keep the HTML in a separate file, save it as `_includes/adverts.html` in your
+site and use `include` instead of `html`:
+
+```yaml
+sidebar:
+  - title: "Adverts"
+    include: adverts.html
+```
+
+Paths are relative to `_includes`, so `include: widgets/adverts.html` loads
+`_includes/widgets/adverts.html`. Included files can contain Liquid and access
+the usual `site` and `page` variables. The file must exist, as with any Jekyll
+include. If a block sets both `html` and `include`, the inline HTML is rendered
+first, followed by the file. The same configuration works in front matter defaults.
 
 ### Custom sidebar navigation menu
 

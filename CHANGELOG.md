@@ -4,6 +4,18 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-10
+
+### Added
+
+- HTML sidebar blocks via optional `html` and `include` fields for inline HTML
+  or files from `_includes`, including iframe embeds.
+
+### Fixed
+
+- Documentation installation examples now reference Minimal Improvements releases.
+- The documentation site now uses the local Minimal Improvements theme.
+
 ## 0.2.0 - 2026-11-29
 
 ### Added

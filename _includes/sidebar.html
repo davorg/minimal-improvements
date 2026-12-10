@@ -10,6 +10,8 @@
       {% endif %}
       {% if s.title %}<h3>{{ s.title }}</h3>{% endif %}
       {% if s.text %}{{ s.text | markdownify }}{% endif %}
+      {% if s.html %}{{ s.html }}{% endif %}
+      {% if s.include %}{% include {{ s.include }} locale=locale %}{% endif %}
       {% if s.nav %}{% include nav_list locale=locale nav=s.nav %}{% endif %}
     {% endfor %}
     {% if page.sidebar.nav %}

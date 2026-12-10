@@ -2,13 +2,15 @@
 title: "Installation"
 permalink: /docs/installation/
 excerpt: "Instructions for installing the theme for new and existing Jekyll based sites."
-last_modified_at: 2019-08-20T21:36:18-04:00
+last_modified_at: 2026-12-10
 toc: true
 ---
 
 ## Install the theme
 
-**1.** For a **new site**, install the `minimal-mistakes-jekyll` gem, remote theme, or fork the Minimal Mistakes repo on GitHub following the steps outlined in the [*Quick-Start Guide*]({{ "/docs/quick-start-guide/" | relative_url }}).
+**1.** For a **new Minimal Improvements site**, follow the [remote theme instructions]({{ "/docs/quick-start-guide/#remote-theme-method" | relative_url }}).
+A separate RubyGems package is not yet published. The gem-based instructions
+later on this page describe the upstream Minimal Mistakes theme.
 
 If you plan to host with GitHub Pages be sure to properly setup [**jekyll-remote-theme**](https://github.com/benbalter/jekyll-remote-theme) as it is required for the theme to work properly. 
 
