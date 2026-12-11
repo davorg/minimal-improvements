@@ -5,7 +5,7 @@ permalink: "/docs/history/"
 excerpt: Change log of enhancements and bug fixes made to the theme.
 sidebar:
   nav: docs
-last_modified_at: '2026-12-11T08:27:02+00:00'
+last_modified_at: '2026-12-11T08:34:06+00:00'
 toc: false
 ---
 
@@ -18,6 +18,12 @@ toc: false
 For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https://github.com/davorg/minimal-improvements/blob/main/CHANGELOG.upstream.md).
 
 ## Unreleased
+
+### Fixed
+
+- Require GitHub Pages 232 or later for the docs to avoid obsolete CommonMarker
+  dependencies on newer Ubuntu runners.
+- Use bundled images in sidebar examples instead of external placeholders.
 
 ## 0.4.0 - 2026-12-11
 

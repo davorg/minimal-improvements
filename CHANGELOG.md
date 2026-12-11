@@ -4,6 +4,12 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ## Unreleased
 
+### Fixed
+
+- Require GitHub Pages 232 or later for the docs to avoid obsolete CommonMarker
+  dependencies on newer Ubuntu runners.
+- Use bundled images in sidebar examples instead of external placeholders.
+
 ## 0.4.0 - 2026-12-11
 
 ### Added

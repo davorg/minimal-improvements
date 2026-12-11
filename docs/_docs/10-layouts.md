@@ -685,7 +685,7 @@ Multiple blocks can also be added by following the example below:
 ```yaml
 sidebar:
   - title: "Title"
-    image: http://placehold.it/350x250
+    image: /assets/images/350x250.png
     image_alt: "image"
     text: "Some text here."
   - title: "Another Title"
