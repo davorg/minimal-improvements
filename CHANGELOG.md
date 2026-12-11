@@ -4,6 +4,13 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ## Unreleased
 
+## 0.4.2 - 2026-12-11
+
+### Fixed
+
+- Generate short featured-post excerpts when missing or when Jekyll's automatic
+  excerpt contains the whole article, including imported HTML posts.
+
 ## 0.4.1 - 2026-12-11
 
 ### Fixed

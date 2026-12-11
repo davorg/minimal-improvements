@@ -5,7 +5,7 @@ permalink: "/docs/history/"
 excerpt: Change log of enhancements and bug fixes made to the theme.
 sidebar:
   nav: docs
-last_modified_at: '2026-12-11T08:42:30+00:00'
+last_modified_at: '2026-12-11T08:58:09+00:00'
 toc: false
 ---
 
@@ -18,6 +18,13 @@ toc: false
 For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https://github.com/davorg/minimal-improvements/blob/main/CHANGELOG.upstream.md).
 
 ## Unreleased
+
+## 0.4.2 - 2026-12-11
+
+### Fixed
+
+- Generate short featured-post excerpts when missing or when Jekyll's automatic
+  excerpt contains the whole article, including imported HTML posts.
 
 ## 0.4.1 - 2026-12-11
 

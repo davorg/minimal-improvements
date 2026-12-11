@@ -14,7 +14,9 @@ def entries(html)
   end
 end
 
-def build_home(home: nil, count: 23, paginate: 10, hidden: false, imageless_latest: false, entries_layout: "list", teaser: nil, preview: false)
+def build_home(home: nil, count: 23, paginate: 10, hidden: false, imageless_latest: false,
+               entries_layout: "list", teaser: nil, preview: false, excerpt: :fixture,
+               body: "Post content.", extension: "md", excerpt_separator: "\n\n")
   Dir.mktmpdir("minimal-home-") do |directory|
     source = File.join(directory, "source")
     destination = File.join(directory, "site")
@@ -32,9 +34,10 @@ def build_home(home: nil, count: 23, paginate: 10, hidden: false, imageless_late
       date = Date.new(2020, 1, 31) - index
       data = {
         "title" => "Post #{id}", "permalink" => "/posts/#{id}/",
-        "excerpt" => ("Excerpt for post #{id}. " * 12) + "FULL_EXCERPT_END",
+        "excerpt" => excerpt == :fixture ? ("Excerpt for post #{id}. " * 12) + "FULL_EXCERPT_END" : excerpt,
         "read_time" => true, "show_date" => true
       }
+      data.delete("excerpt") if excerpt.nil?
       data["hidden"] = true if hidden && id == 1
       data["header"] = case id
                        when 1 then { "image" => "/images/lead.svg" }
@@ -42,7 +45,7 @@ def build_home(home: nil, count: 23, paginate: 10, hidden: false, imageless_late
                        when 3 then { "image" => "/images/card.svg" }
                        end
       data["header"] = nil if imageless_latest && id == 1
-      File.write(File.join(source, "_posts", "#{date}-post-#{id}.md"), data.to_yaml + "---\nPost content.\n")
+      File.write(File.join(source, "_posts", "#{date}-post-#{id}.#{extension}"), data.to_yaml + "---\n#{body}\n")
     end
     File.write(File.join(source, "_posts", "2099-01-01-future.md"), "---\ntitle: Future post\n---\nFuture.\n")
     File.write(File.join(source, "_posts", "2021-01-01-unpublished.md"), "---\ntitle: Unpublished post\npublished: false\n---\nDraft.\n")
@@ -54,6 +57,7 @@ def build_home(home: nil, count: 23, paginate: 10, hidden: false, imageless_late
       "paginate" => paginate, "paginate_path" => "/page:num/",
       "url" => "https://example.test", "baseurl" => "/preview",
       "future" => false, "unpublished" => false,
+      "excerpt_separator" => excerpt_separator,
       "home" => home, "teaser" => teaser, "disable_disk_cache" => true
     )
     site = Jekyll::Site.new(config)
@@ -136,5 +140,41 @@ check(entries(grid.fetch("page2/index.html")).all? { |entry| entry[:type] == "gr
 empty = build_home(home: { "feature_latest" => true, "card_count" => 3 }, count: 0)
 check(first_page(empty).empty?, "Empty homepage rendered post entries")
 check(!empty.fetch("index.html").include?('class="home-cards"'), "Empty card wrapper rendered")
+
+def featured_excerpt(pages)
+  first_page(pages).first.fetch(:body)[/itemprop="description">(.*?)<\/p>/m, 1]&.strip
+end
+
+# Imported HTML often has single newlines between paragraphs, making Jekyll's
+# default excerpt include the entire article. No front matter workaround needed.
+html_body = '<p><img src="/images/lead.svg" alt=""></p>' + "\n" +
+            '<figure><img src="/images/lead.svg" alt=""><figcaption>IMAGE_CAPTION</figcaption></figure>' + "\n" +
+            '<h2>INTRO_HEADING</h2><p class="intro">Opening <strong>paragraph</strong> with a <a href="#">link</a>.</p>' + "\n" +
+            '<p>SECOND_PARAGRAPH ' + ("More article content. " * 100) + '</p>'
+generated_html = build_home(home: { "feature_latest" => true }, count: 1, excerpt: nil, body: html_body, extension: "html")
+check(featured_excerpt(generated_html) == "Opening paragraph with a link.", "HTML fallback should use the first text paragraph, without images, captions or headings")
+
+generated_markdown = build_home(home: { "feature_latest" => true }, count: 1, excerpt: nil,
+                                body: "Opening **Markdown** paragraph.\n\nSECOND_PARAGRAPH remains in the article.")
+check(featured_excerpt(generated_markdown) == "Opening Markdown paragraph.", "Normal Jekyll excerpts should still work")
+
+no_separator = build_home(home: { "feature_latest" => true }, count: 1, excerpt: nil,
+                          body: html_body, extension: "html", excerpt_separator: "")
+check(featured_excerpt(no_separator) == "Opening paragraph with a link.", "Fallback should work when Jekyll excerpt generation is disabled")
+
+long_paragraph = build_home(home: { "feature_latest" => true }, count: 1, excerpt: nil,
+                            body: ("word " * 150) + "ARTICLE_END")
+check(featured_excerpt(long_paragraph).split.size == 75, "Synthesized excerpts should be capped at 75 words")
+check(!featured_excerpt(long_paragraph).include?("ARTICLE_END"), "Long single-paragraph posts should not appear in full")
+
+manual_text = ("Chosen summary " * 60) + "MANUAL_EXCERPT_END"
+manual = build_home(home: { "feature_latest" => true }, count: 1, excerpt: manual_text, body: html_body, extension: "html")
+check(featured_excerpt(manual) == manual_text, "Manual excerpts should take precedence and retain their full length")
+
+blank_excerpt = build_home(home: { "feature_latest" => true }, count: 1, excerpt: "", body: html_body, extension: "html")
+check(featured_excerpt(blank_excerpt) == "Opening paragraph with a link.", "Blank excerpts should use the fallback")
+
+empty_body = build_home(home: { "feature_latest" => true }, count: 1, excerpt: nil, body: "")
+check(featured_excerpt(empty_body).nil?, "Empty posts should not render an empty summary")
 
 puts "PASS: homepage sections, image fallbacks, excerpts, metadata, pagination, hidden/unpublished/future posts, small/empty sites and existing grid layout."

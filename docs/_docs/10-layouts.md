@@ -384,11 +384,17 @@ paginate: 10
 ```
 
 The first page shows the latest visible post with its full-column `header.image`
-when available, followed by its title, metadata and full excerpt. The next three
+when available, followed by its title, metadata and excerpt. The next three
 posts appear as responsive cards with an image above the title, metadata and
 excerpt. Cards prefer `header.teaser`, then `header.image`, then the site's
 `teaser` image. Posts without images display their text without an empty image
 placeholder. Metadata follows the usual `show_date` and `read_time` settings.
+
+No per-post excerpt is required. An existing summary in `excerpt:` is used in
+full. If the excerpt is missing, blank, or contains the whole article (common
+with imported HTML), the feature uses the first non-empty text paragraph,
+limited to 75 words. This also works when Jekyll excerpt generation is disabled.
+Cards and normal list entries retain their usual excerpt length.
 
 The remaining six posts use the normal list, or the page's existing
 `entries_layout` setting. Later pagination pages retain that normal layout.

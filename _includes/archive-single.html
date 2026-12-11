@@ -34,8 +34,30 @@
       {% endif %}
     </h2>
     {% include page__meta.html locale=locale type=include.type %}
-    {% if post.excerpt %}
-      <p class="archive__item-excerpt p-summary" itemprop="description">{% if include.type == "home-feature" %}{{ post.excerpt | markdownify | strip_html }}{% else %}{{ post.excerpt | markdownify | strip_html | truncate: 160 }}{% endif %}</p>
+    {% if include.type == "home-feature" %}
+      {% assign feature_content = post.content | markdownify %}
+      {% assign feature_text = feature_content | strip_html | normalize_whitespace %}
+      {% assign feature_excerpt = post.excerpt | markdownify | strip_html | normalize_whitespace %}
+      {% if feature_excerpt == empty or feature_excerpt == feature_text %}
+        {% assign feature_excerpt = "" %}
+        {% assign feature_paragraphs = feature_content | split: "</p>" %}
+        {% for paragraph in feature_paragraphs %}
+          {% assign feature_paragraph = paragraph %}
+          {% if paragraph contains "<p" %}
+            {% assign feature_paragraph = paragraph | split: "<p" | last %}
+            {% assign feature_paragraph_tag = feature_paragraph | split: ">" | first | append: ">" %}
+            {% assign feature_paragraph = feature_paragraph | remove_first: feature_paragraph_tag %}
+          {% endif %}
+          {% assign feature_excerpt = feature_paragraph | strip_html | normalize_whitespace %}
+          {% if feature_excerpt != empty %}{% break %}{% endif %}
+        {% endfor %}
+        {% assign feature_excerpt = feature_excerpt | truncatewords: 75 %}
+      {% endif %}
+      {% if feature_excerpt != empty %}
+        <p class="archive__item-excerpt p-summary" itemprop="description">{{ feature_excerpt }}</p>
+      {% endif %}
+    {% elsif post.excerpt %}
+      <p class="archive__item-excerpt p-summary" itemprop="description">{{ post.excerpt | markdownify | strip_html | truncate: 160 }}</p>
     {% endif %}
   </article>
 </div>
