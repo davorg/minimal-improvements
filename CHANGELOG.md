@@ -4,6 +4,17 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-11
+
+### Added
+
+- Optional featured latest post and configurable cards on the first homepage
+  page via `home.feature_latest` and `home.card_count`.
+
+### Changed
+
+- Increased the default pagination page size from 5 to 10.
+
 ## 0.3.0 - 2026-12-10
 
 ### Added

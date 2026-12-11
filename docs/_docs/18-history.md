@@ -5,7 +5,7 @@ permalink: "/docs/history/"
 excerpt: Change log of enhancements and bug fixes made to the theme.
 sidebar:
   nav: docs
-last_modified_at: '2026-12-10T13:20:26+00:00'
+last_modified_at: '2026-12-11T08:27:02+00:00'
 toc: false
 ---
 
@@ -18,6 +18,17 @@ toc: false
 For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https://github.com/davorg/minimal-improvements/blob/main/CHANGELOG.upstream.md).
 
 ## Unreleased
+
+## 0.4.0 - 2026-12-11
+
+### Added
+
+- Optional featured latest post and configurable cards on the first homepage
+  page via `home.feature_latest` and `home.card_count`.
+
+### Changed
+
+- Increased the default pagination page size from 5 to 10.
 
 ## 0.3.0 - 2026-12-10
 

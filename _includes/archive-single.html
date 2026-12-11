@@ -5,6 +5,12 @@
   {% assign teaser = site.teaser %}
 {% endif %}
 
+{% if include.type == "home-feature" %}
+  {% assign teaser = post.header.image %}
+{% elsif include.type == "home-card" %}
+  {% assign teaser = post.header.teaser | default: post.header.image | default: site.teaser %}
+{% endif %}
+
 {% if post.id %}
   {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
 {% else %}
@@ -13,10 +19,12 @@
 
 <div class="{{ include.type | default: 'list' }}__item">
   <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork"{% if post.locale %} lang="{{ post.locale }}"{% endif %}>
-    {% if include.type == "grid" and teaser %}
-      <div class="archive__item-teaser">
-        <img src="{{ teaser | relative_url }}" alt="">
-      </div>
+    {% if include.type == "grid" or include.type == "home-feature" or include.type == "home-card" %}
+      {% if teaser %}
+        <div class="archive__item-teaser">
+          <img src="{{ teaser | relative_url }}" alt="">
+        </div>
+      {% endif %}
     {% endif %}
     <h2 class="archive__item-title no_toc p-name" itemprop="headline">
       {% if post.link %}
@@ -26,6 +34,8 @@
       {% endif %}
     </h2>
     {% include page__meta.html locale=locale type=include.type %}
-    {% if post.excerpt %}<p class="archive__item-excerpt p-summary" itemprop="description">{{ post.excerpt | markdownify | strip_html | truncate: 160 }}</p>{% endif %}
+    {% if post.excerpt %}
+      <p class="archive__item-excerpt p-summary" itemprop="description">{% if include.type == "home-feature" %}{{ post.excerpt | markdownify | strip_html }}{% else %}{{ post.excerpt | markdownify | strip_html | truncate: 160 }}{% endif %}</p>
+    {% endif %}
   </article>
 </div>

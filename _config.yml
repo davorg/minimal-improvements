@@ -11,7 +11,7 @@
 # https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/#installing-the-theme
 
 # theme                  : "minimal-improvements-jekyll"
-# remote_theme           : "davorg/minimal-improvements@v0.3.0"
+# remote_theme           : "davorg/minimal-improvements@v0.4.0"
 minimal_mistakes_skin    : "default" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise", "catppuccin_latte", "catppuccin_mocha"
 
 # Site Settings
@@ -237,8 +237,13 @@ permalink: /:categories/:title/
 timezone: # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
+# Home page presentation (first page only)
+home:
+  feature_latest: false
+  card_count: 0
+
 # Pagination with jekyll-paginate
-paginate: 5 # amount of posts to show
+paginate: 10 # total posts per page, including the feature and cards
 paginate_path: /page:num/
 
 # Pagination with jekyll-paginate-v2

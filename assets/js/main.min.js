@@ -1,5 +1,5 @@
 /*!
- * Minimal Improvements Jekyll Theme 0.3.0 by Dave Cross
+ * Minimal Improvements Jekyll Theme 0.4.0 by Dave Cross
  * Based on Minimal Mistakes
  * Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
  * Copyright 2024-2026 iBug - ibugone.com | @iBug

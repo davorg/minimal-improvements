@@ -7,7 +7,7 @@ single_layout_gallery:
     alt: "single layout with header example"
   - image_path: /assets/images/mm-layout-single-meta.png
     alt: "single layout with comments and related posts"
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 toc: true
 toc_label: "Included Layouts"
 toc_icon: "columns"
@@ -351,7 +351,7 @@ layout: home
 Then configure pagination in `_config.yml`.
 
 ```yaml
-paginate: 5 # amount of posts to show
+paginate: 10 # amount of posts to show
 paginate_path: /page:num/
 ```
 
@@ -370,6 +370,41 @@ paginate_path: /blog/page:num
 
 **Note:** By default, documents are shown in a list view. To change to a grid view add `entries_layout: grid` to the page's front matter. To increase the width of the main container, giving more space to the grid items also add `classes: wide` to the home page's YAML Front Matter.
 {: .notice--info}
+
+### Featured latest post and cards
+
+To highlight the newest post and show the next few posts as cards, configure
+`_config.yml`:
+
+```yaml
+home:
+  feature_latest: true
+  card_count: 3
+paginate: 10
+```
+
+The first page shows the latest visible post with its full-column `header.image`
+when available, followed by its title, metadata and full excerpt. The next three
+posts appear as responsive cards with an image above the title, metadata and
+excerpt. Cards prefer `header.teaser`, then `header.image`, then the site's
+`teaser` image. Posts without images display their text without an empty image
+placeholder. Metadata follows the usual `show_date` and `read_time` settings.
+
+The remaining six posts use the normal list, or the page's existing
+`entries_layout` setting. Later pagination pages retain that normal layout.
+All three sections use posts from the current pagination page; highlighting a
+post does not add to the page size or repeat it in another section.
+
+Both options are independent and disabled by default (`feature_latest: false`,
+`card_count: 0`). Enable only the feature to highlight one post above the list,
+or only cards to display the newest posts as cards. Cards stack on small screens
+and use up to four columns on larger screens. If fewer posts are available, only
+those posts are rendered. Hidden posts are excluded, as in the normal list.
+The same presentation also works without pagination.
+
+The default page size is 10. Sites with an explicit `paginate` setting keep
+their chosen size; choose a value larger than the feature and card counts if
+you want a list underneath them.
 
 ## Splash page layout
 

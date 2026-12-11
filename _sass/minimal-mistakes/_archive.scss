@@ -231,6 +231,61 @@
 }
 
 /*
+   Home page feature and cards
+   ========================================================================== */
+
+.home-feature__item {
+  margin-bottom: 2em;
+
+  .archive__item-title {
+    margin-top: 0.5em;
+    font-size: $type-size-2;
+  }
+
+  .archive__item-excerpt {
+    font-size: $type-size-5;
+  }
+}
+
+.home-cards {
+  display: grid;
+  gap: 1.5em;
+  margin-bottom: 2em;
+
+  @include breakpoint($small) {
+    grid-template-columns: repeat(var(--home-card-columns-small), minmax(0, 1fr));
+  }
+
+  @include breakpoint($medium) {
+    grid-template-columns: repeat(var(--home-card-columns), minmax(0, 1fr));
+  }
+}
+
+.home-card__item {
+  min-width: 0;
+
+  .archive__item-title {
+    margin-top: 0.5em;
+    font-size: $type-size-5;
+  }
+
+  .archive__item-teaser img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
+
+.home-feature__item,
+.home-card__item {
+  overflow-wrap: break-word;
+
+  .page__meta {
+    margin: 0 0 4px;
+    font-size: 0.6em;
+  }
+}
+
+/*
    Features
    ========================================================================== */
 

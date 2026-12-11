@@ -2,7 +2,7 @@
 title: "Configuration"
 permalink: /docs/configuration/
 excerpt: "Settings for configuring and customizing the theme."
-last_modified_at: 2021-05-11T10:40:42-04:00
+last_modified_at: 2026-12-11
 toc: true
 
 skins:
@@ -1071,8 +1071,12 @@ The default permalink style used by the theme is `permalink: /:categories/:title
 If [using pagination](https://github.com/jekyll/jekyll-paginate) on the homepage you can change the amount of posts shown with:
 
 ```yaml
-paginate: 5
+paginate: 10
 ```
+
+The theme defaults to 10 posts per page. This total includes the optional
+[featured latest post and cards]({{ "/docs/layouts/#featured-latest-post-and-cards" | relative_url }}).
+Sites with an explicit `paginate` setting retain that page size.
 
 You'll also need to include some Liquid and HTML to properly use the paginator, which you can find in the **Layouts** section under [Home Page]({{ "/docs/layouts/#home-page" | relative_url }}).
 
@@ -1097,7 +1101,7 @@ If you're using [Jekyll Paginate V2][jekyll-paginate-v2], you can enjoy its powe
 pagination:
   enabled: true
   collection: 'posts'
-  per_page: 5
+  per_page: 10
   permalink: '/page/:num/'  # Pages are index.html inside this folder (default)
   title: ':title - page :num'
   limit: 0

@@ -13,6 +13,33 @@ layout: archive
   {% assign posts = site.posts %}
 {% endif %}
 
+{% assign home_page_number = paginator.page | default: 1 %}
+{% if home_page_number == 1 %}
+  {% assign home_card_count = site.home.card_count | default: 0 | plus: 0 | at_least: 0 | floor %}
+  {% if site.home.feature_latest or home_card_count > 0 %}
+    {% assign home_posts = posts | where_exp: "post", "post.hidden != true" %}
+    {% assign home_offset = 0 %}
+
+    {% if site.home.feature_latest and home_posts.size > 0 %}
+      {% assign post = home_posts.first %}
+      {% include archive-single.html locale=locale type="home-feature" %}
+      {% assign home_offset = 1 %}
+    {% endif %}
+
+    {% assign home_cards = home_posts | slice: home_offset, home_card_count %}
+    {% if home_cards.size > 0 %}
+      <div class="home-cards" style="--home-card-columns-small: {{ home_cards.size | at_most: 2 }}; --home-card-columns: {{ home_cards.size | at_most: 4 }};">
+        {% for post in home_cards %}
+          {% include archive-single.html locale=locale type="home-card" %}
+        {% endfor %}
+      </div>
+      {% assign home_offset = home_offset | plus: home_cards.size %}
+    {% endif %}
+
+    {% assign posts = home_posts | slice: home_offset, home_posts.size %}
+  {% endif %}
+{% endif %}
+
 {% assign entries_layout = page.entries_layout | default: 'list' %}
 <div class="entries-{{ entries_layout }}">
   {% include documents-collection.html locale=locale entries=posts type=entries_layout %}

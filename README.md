@@ -9,7 +9,7 @@ Initially based on the upstream 4.27.3 development tree, and now incorporating a
 Use the remote theme method with Jekyll and the `jekyll-remote-theme` and `jekyll-include-cache` plugins installed and enabled:
 
 ```yaml
-remote_theme: davorg/minimal-improvements@v0.3.0
+remote_theme: davorg/minimal-improvements@v0.4.0
 plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
@@ -66,6 +66,27 @@ sidebar:
 
 Included files can also contain Liquid code. If a block has both `html` and
 `include`, the inline HTML appears first, followed by the included file.
+
+## Homepage feature and cards
+
+Highlight the latest post and display the following posts as cards by adding
+this to `_config.yml`:
+
+```yaml
+home:
+  feature_latest: true
+  card_count: 3
+paginate: 10
+```
+
+The first page shows one featured post, three cards and six normal entries.
+Later pages keep the normal layout. Both presentation options are off by default
+and can be enabled independently. The feature uses `header.image`; cards prefer
+`header.teaser` and fall back to `header.image` or the site teaser. Posts without
+images still show their text. See the [home layout documentation](docs/_docs/10-layouts.md#featured-latest-post-and-cards).
+
+The default page size is now 10; existing sites with an explicit `paginate`
+setting retain their chosen size.
 
 ## Development and contributions
 

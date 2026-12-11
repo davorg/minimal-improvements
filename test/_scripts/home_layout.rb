@@ -1,0 +1,140 @@
+require "jekyll"
+require "date"
+require "fileutils"
+require "tmpdir"
+require "yaml"
+
+def check(condition, message)
+  raise message unless condition
+end
+
+def entries(html)
+  html.scan(/<div class="(home-feature|home-card|list|grid)__item">(.*?)<\/article>\s*<\/div>/m).map do |type, body|
+    { type: type, id: body[/class="u-url" href="[^\"]*\/posts\/(\d+)\//, 1].to_i, body: body }
+  end
+end
+
+def build_home(home: nil, count: 23, paginate: 10, hidden: false, imageless_latest: false, entries_layout: "list", teaser: nil, preview: false)
+  Dir.mktmpdir("minimal-home-") do |directory|
+    source = File.join(directory, "source")
+    destination = File.join(directory, "site")
+    FileUtils.mkdir_p(File.join(source, "_posts"))
+    FileUtils.mkdir_p(File.join(source, "images"))
+    %w[lead teaser card fallback].each do |name|
+      File.write(File.join(source, "images", "#{name}.svg"),
+                 '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600"><rect width="1600" height="600" fill="#365f91"/></svg>')
+    end
+    File.write(File.join(source, "index.html"),
+               { "layout" => "home", "entries_layout" => entries_layout }.to_yaml + "---\n")
+
+    count.times do |index|
+      id = index + 1
+      date = Date.new(2020, 1, 31) - index
+      data = {
+        "title" => "Post #{id}", "permalink" => "/posts/#{id}/",
+        "excerpt" => ("Excerpt for post #{id}. " * 12) + "FULL_EXCERPT_END",
+        "read_time" => true, "show_date" => true
+      }
+      data["hidden"] = true if hidden && id == 1
+      data["header"] = case id
+                       when 1 then { "image" => "/images/lead.svg" }
+                       when 2 then { "teaser" => "/images/teaser.svg", "image" => "/images/card.svg" }
+                       when 3 then { "image" => "/images/card.svg" }
+                       end
+      data["header"] = nil if imageless_latest && id == 1
+      File.write(File.join(source, "_posts", "#{date}-post-#{id}.md"), data.to_yaml + "---\nPost content.\n")
+    end
+    File.write(File.join(source, "_posts", "2099-01-01-future.md"), "---\ntitle: Future post\n---\nFuture.\n")
+    File.write(File.join(source, "_posts", "2021-01-01-unpublished.md"), "---\ntitle: Unpublished post\npublished: false\n---\nDraft.\n")
+
+    config = Jekyll.configuration(
+      "source" => source, "destination" => destination, "config" => [],
+      "theme" => "minimal-improvements-jekyll", "quiet" => true,
+      "plugins" => %w[jekyll-paginate jekyll-include-cache],
+      "paginate" => paginate, "paginate_path" => "/page:num/",
+      "url" => "https://example.test", "baseurl" => "/preview",
+      "future" => false, "unpublished" => false,
+      "home" => home, "teaser" => teaser, "disable_disk_cache" => true
+    )
+    site = Jekyll::Site.new(config)
+    # Remove the inherited theme default when testing without pagination.
+    site.config["paginate"] = nil if paginate.nil?
+    site.process
+    if preview && ENV["HOME_LAYOUT_PREVIEW"]
+      FileUtils.mkdir_p(ENV.fetch("HOME_LAYOUT_PREVIEW"))
+      FileUtils.cp_r(File.join(destination, "."), ENV.fetch("HOME_LAYOUT_PREVIEW"))
+    end
+    Dir.glob(File.join(destination, "{index.html,page*/index.html}")).to_h do |filename|
+      [filename.delete_prefix(destination + "/"), File.read(filename)]
+    end
+  end
+end
+
+def first_page(pages)
+  entries(pages.fetch("index.html"))
+end
+
+def check_pagination(pages, expected_ids)
+  names = pages.keys.sort_by { |name| name == "index.html" ? 1 : name[/page(\d+)/, 1].to_i }
+  actual_ids = names.flat_map { |name| entries(pages.fetch(name)).map { |entry| entry[:id] } }
+  check(actual_ids == expected_ids, "Pagination duplicated, skipped or reordered posts: #{actual_ids.inspect}")
+  check(!pages.values.join.include?('>Future post<'), "Future post was rendered")
+  check(!pages.values.join.include?('>Unpublished post<'), "Unpublished post was rendered")
+end
+
+baseline = build_home
+check(first_page(baseline).map { |entry| entry[:type] } == ["list"] * 10, "Default homepage must remain a list")
+check_pagination(baseline, (1..23).to_a)
+
+featured = build_home(home: { "feature_latest" => true, "card_count" => 3 }, preview: true)
+lead, *rest = first_page(featured)
+check(first_page(featured).map { |entry| entry[:type] } == ["home-feature"] + ["home-card"] * 3 + ["list"] * 6, "Wrong feature/card/list split")
+check(lead[:body].include?('src="/preview/images/lead.svg"'), "Feature did not use header.image")
+check(lead[:body].include?("FULL_EXCERPT_END"), "Feature excerpt was truncated")
+check(lead[:body].include?('class="page__meta"'), "Feature metadata missing")
+check(rest[0][:body].include?('src="/preview/images/teaser.svg"'), "Card did not prefer header.teaser")
+check(rest[1][:body].include?('src="/preview/images/card.svg"'), "Card did not fall back to header.image")
+check(!rest[2][:body].include?("<img"), "Imageless card rendered an image")
+check(rest[0][:body].include?('class="page__meta"'), "Card metadata missing")
+check(!rest[0][:body].include?("FULL_EXCERPT_END"), "Card excerpt should keep the usual length")
+check(entries(featured.fetch("page2/index.html")).all? { |entry| entry[:type] == "list" }, "Later pages must use the normal list")
+check(featured.fetch("index.html").include?('href="/preview/page2/"'), "Next-page link missing")
+check_pagination(featured, (1..23).to_a)
+
+four_cards = build_home(home: { "feature_latest" => true, "card_count" => 4 })
+check(first_page(four_cards).map { |entry| entry[:type] } == ["home-feature"] + ["home-card"] * 4 + ["list"] * 5, "Four-card layout incorrect")
+
+cards_only = build_home(home: { "feature_latest" => false, "card_count" => 3 }, teaser: "/images/fallback.svg")
+check(first_page(cards_only).map { |entry| entry[:type] } == ["home-card"] * 3 + ["list"] * 7, "Cards must work independently")
+check(first_page(cards_only)[0][:body].include?('src="/preview/images/lead.svg"'), "Card header.image fallback missing")
+
+feature_only = build_home(home: { "feature_latest" => true, "card_count" => -3 }, count: 5)
+check(first_page(feature_only).map { |entry| entry[:type] } == ["home-feature"] + ["list"] * 4, "Negative card count should behave as zero")
+
+fallback = build_home(home: { "card_count" => 4 }, count: 4, teaser: "/images/fallback.svg")
+check(first_page(fallback)[3][:body].include?('src="/preview/images/fallback.svg"'), "Site teaser fallback missing")
+
+few_posts = build_home(home: { "feature_latest" => true, "card_count" => 4 }, count: 2)
+check(first_page(few_posts).map { |entry| entry[:type] } == %w[home-feature home-card], "Short page should render only available posts")
+
+imageless = build_home(home: { "feature_latest" => true, "card_count" => 3 }, count: 5, imageless_latest: true)
+check(!first_page(imageless).first[:body].include?("<img"), "Feature should require header.image")
+
+hidden = build_home(home: { "feature_latest" => true, "card_count" => 3 }, hidden: true)
+check(first_page(hidden).first[:id] == 2, "Hidden latest post should not become featured")
+check(first_page(hidden).map { |entry| entry[:id] } == (2..11).to_a, "Feature layout must preserve the paginator's visible posts")
+check_pagination(hidden, (2..23).to_a)
+
+unpaginated = build_home(home: { "feature_latest" => true, "card_count" => 3 }, paginate: nil)
+check(first_page(unpaginated).size == 23, "Unpaginated homepage lost posts")
+check_pagination(unpaginated, (1..23).to_a)
+
+grid = build_home(home: { "feature_latest" => true, "card_count" => 3 }, entries_layout: "grid")
+check(first_page(grid).last[:type] == "grid", "Existing entries_layout must be respected")
+check(entries(grid.fetch("page2/index.html")).all? { |entry| entry[:type] == "grid" }, "Later grid pages changed")
+
+empty = build_home(home: { "feature_latest" => true, "card_count" => 3 }, count: 0)
+check(first_page(empty).empty?, "Empty homepage rendered post entries")
+check(!empty.fetch("index.html").include?('class="home-cards"'), "Empty card wrapper rendered")
+
+puts "PASS: homepage sections, image fallbacks, excerpts, metadata, pagination, hidden/unpublished/future posts, small/empty sites and existing grid layout."
