@@ -9,7 +9,7 @@ Initially based on the upstream 4.27.3 development tree, and now incorporating a
 Use the remote theme method with Jekyll and the `jekyll-remote-theme` and `jekyll-include-cache` plugins installed and enabled:
 
 ```yaml
-remote_theme: davorg/minimal-improvements@v0.4.0
+remote_theme: davorg/minimal-improvements@v0.4.1
 plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
