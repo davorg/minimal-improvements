@@ -16,18 +16,33 @@ end
 
 def build_home(home: nil, count: 23, paginate: 10, hidden: false, imageless_latest: false,
                entries_layout: "list", teaser: nil, preview: false, excerpt: :fixture,
-               body: "Post content.", extension: "md", excerpt_separator: "\n\n")
+               body: "Post content.", extension: "md", excerpt_separator: "\n\n",
+               list_teasers: false, archives: false)
   Dir.mktmpdir("minimal-home-") do |directory|
     source = File.join(directory, "source")
     destination = File.join(directory, "site")
     FileUtils.mkdir_p(File.join(source, "_posts"))
     FileUtils.mkdir_p(File.join(source, "images"))
     %w[lead teaser card fallback].each do |name|
+      width, height = { "lead" => [1600, 600], "teaser" => [1200, 1600],
+                        "card" => [1600, 900], "fallback" => [600, 600] }.fetch(name)
       File.write(File.join(source, "images", "#{name}.svg"),
-                 '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600"><rect width="1600" height="600" fill="#365f91"/></svg>')
+                 "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"#{width}\" height=\"#{height}\" viewBox=\"0 0 #{width} #{height}\"><rect width=\"#{width}\" height=\"#{height}\" fill=\"#365f91\"/></svg>")
     end
     File.write(File.join(source, "index.html"),
                { "layout" => "home", "entries_layout" => entries_layout }.to_yaml + "---\n")
+    if archives
+      {
+        "archive" => { "layout" => "posts" },
+        "category" => { "layout" => "category", "taxonomy" => "Examples" },
+        "tag" => { "layout" => "tag", "taxonomy" => "examples" },
+        "direct" => { "layout" => "archive" }
+      }.each do |name, data|
+        data["permalink"] = "/#{name}/"
+        content = name == "direct" ? '{% for post in site.posts limit:3 %}{% include archive-single.html %}{% endfor %}' : ""
+        File.write(File.join(source, "#{name}.html"), data.to_yaml + "---\n#{content}\n")
+      end
+    end
 
     count.times do |index|
       id = index + 1
@@ -37,6 +52,8 @@ def build_home(home: nil, count: 23, paginate: 10, hidden: false, imageless_late
         "excerpt" => excerpt == :fixture ? ("Excerpt for post #{id}. " * 12) + "FULL_EXCERPT_END" : excerpt,
         "read_time" => true, "show_date" => true
       }
+      data["categories"] = ["Examples"]
+      data["tags"] = ["examples"]
       data.delete("excerpt") if excerpt.nil?
       data["hidden"] = true if hidden && id == 1
       data["header"] = case id
@@ -60,15 +77,18 @@ def build_home(home: nil, count: 23, paginate: 10, hidden: false, imageless_late
       "excerpt_separator" => excerpt_separator,
       "home" => home, "teaser" => teaser, "disable_disk_cache" => true
     )
+    config["list_teasers"] = list_teasers
     site = Jekyll::Site.new(config)
     # Remove the inherited theme default when testing without pagination.
     site.config["paginate"] = nil if paginate.nil?
     site.process
     if preview && ENV["HOME_LAYOUT_PREVIEW"]
-      FileUtils.mkdir_p(ENV.fetch("HOME_LAYOUT_PREVIEW"))
-      FileUtils.cp_r(File.join(destination, "."), ENV.fetch("HOME_LAYOUT_PREVIEW"))
+      preview_path = ENV.fetch("HOME_LAYOUT_PREVIEW")
+      preview_path = File.join(preview_path, preview) if preview.is_a?(String)
+      FileUtils.mkdir_p(preview_path)
+      FileUtils.cp_r(File.join(destination, "."), preview_path)
     end
-    Dir.glob(File.join(destination, "{index.html,page*/index.html}")).to_h do |filename|
+    Dir.glob(File.join(destination, "{index.html,page*/index.html,archive/index.html,category/index.html,tag/index.html,direct/index.html}")).to_h do |filename|
       [filename.delete_prefix(destination + "/"), File.read(filename)]
     end
   end
@@ -79,7 +99,8 @@ def first_page(pages)
 end
 
 def check_pagination(pages, expected_ids)
-  names = pages.keys.sort_by { |name| name == "index.html" ? 1 : name[/page(\d+)/, 1].to_i }
+  names = pages.keys.select { |name| name == "index.html" || name.match?(/\Apage\d+\/index.html\z/) }
+  names.sort_by! { |name| name == "index.html" ? 1 : name[/page(\d+)/, 1].to_i }
   actual_ids = names.flat_map { |name| entries(pages.fetch(name)).map { |entry| entry[:id] } }
   check(actual_ids == expected_ids, "Pagination duplicated, skipped or reordered posts: #{actual_ids.inspect}")
   check(!pages.values.join.include?('>Future post<'), "Future post was rendered")
@@ -88,6 +109,7 @@ end
 
 baseline = build_home
 check(first_page(baseline).map { |entry| entry[:type] } == ["list"] * 10, "Default homepage must remain a list")
+check(first_page(baseline).none? { |entry| entry[:body].include?("<img") }, "List thumbnails must be disabled by default")
 check_pagination(baseline, (1..23).to_a)
 
 featured = build_home(home: { "feature_latest" => true, "card_count" => 3 }, preview: true)
@@ -177,4 +199,41 @@ check(featured_excerpt(blank_excerpt) == "Opening paragraph with a link.", "Blan
 empty_body = build_home(home: { "feature_latest" => true }, count: 1, excerpt: nil, body: "")
 check(featured_excerpt(empty_body).nil?, "Empty posts should not render an empty summary")
 
-puts "PASS: homepage sections, image fallbacks, excerpts, metadata, pagination, hidden/unpublished/future posts, small/empty sites and existing grid layout."
+list_images = build_home(list_teasers: true, teaser: "/images/fallback.svg", archives: true, preview: "archives")
+images = first_page(list_images)
+check(images[0][:body].include?('src="/preview/images/lead.svg"'), "List thumbnail should fall back to header.image")
+check(images[1][:body].include?('src="/preview/images/teaser.svg"'), "List thumbnail should prefer header.teaser")
+check(images[2][:body].include?('src="/preview/images/card.svg"'), "List header.image fallback missing")
+check(images[3][:body].include?('src="/preview/images/fallback.svg"'), "List site teaser fallback missing")
+check(images.all? { |entry| entry[:body].include?('alt="" width="320" height="180" loading="lazy" decoding="async"') }, "List images must be decorative, lazily loaded and reserve their aspect ratio")
+check(images.all? { |entry| entry[:body].include?('aria-hidden="true" tabindex="-1"') }, "Duplicate thumbnail links should not create extra keyboard stops")
+%w[archive category tag direct].each do |name|
+  archived = entries(list_images.fetch("#{name}/index.html"))
+  check(!archived.empty? && archived.all? { |entry| entry[:body].include?('archive__item--teaser') }, "Thumbnails missing from #{name} list")
+end
+check_pagination(list_images, (1..23).to_a)
+
+no_default = build_home(list_teasers: true, count: 5, preview: "no-default")
+check(first_page(no_default)[3..].none? { |entry| entry[:body].include?("<img") || entry[:body].include?('archive__item--teaser') }, "Imageless entries must keep the old text layout")
+
+disabled_images = build_home(list_teasers: false, teaser: "/images/fallback.svg", count: 5)
+check(first_page(disabled_images).none? { |entry| entry[:body].include?("<img") }, "Explicitly disabling list thumbnails must hide all list images")
+
+blank_default = build_home(list_teasers: true, teaser: "", count: 4)
+check(!first_page(blank_default)[3][:body].include?("<img"), "Blank site defaults must not produce broken images")
+
+external_default = build_home(list_teasers: true, teaser: "https://example.test/default.jpg?w=320&h=180", count: 4)
+check(first_page(external_default)[3][:body].include?('src="https://example.test/default.jpg?w=320&amp;h=180"'), "External image URLs must stay absolute and be escaped")
+
+mixed_images = build_home(home: { "feature_latest" => true, "card_count" => 3 }, list_teasers: true,
+                          teaser: "/images/fallback.svg", preview: true)
+check(first_page(mixed_images).map { |entry| entry[:type] } == ["home-feature"] + ["home-card"] * 3 + ["list"] * 6, "List thumbnails must preserve the homepage sections")
+check(first_page(mixed_images).first[:body].include?('src="/preview/images/lead.svg"'), "List thumbnails must not change the featured image")
+check(entries(mixed_images.fetch("page2/index.html")).all? { |entry| entry[:body].include?('archive__item--teaser') }, "Thumbnails should also render on later list pages")
+check_pagination(mixed_images, (1..23).to_a)
+
+grid_images = build_home(entries_layout: "grid", list_teasers: true, count: 5)
+check(first_page(grid_images).none? { |entry| entry[:body].include?('archive__item--teaser') }, "List thumbnail styling must not affect grid entries")
+check(!first_page(grid_images).first[:body].include?("<img"), "Existing grid image fallback rules must be preserved")
+
+puts "PASS: homepage sections, automatic/manual excerpts, list thumbnails, image fallbacks, accessible markup, archive lists, pagination and existing layouts."

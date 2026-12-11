@@ -4,6 +4,14 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-11
+
+### Added
+
+- Optional thumbnails in list entries via `list_teasers`, using `header.teaser`,
+  `header.image` or the site-wide `teaser` fallback. Thumbnails are responsive,
+  consistently cropped and loaded lazily.
+
 ## 0.4.2 - 2026-12-11
 
 ### Fixed

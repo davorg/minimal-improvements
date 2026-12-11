@@ -179,7 +179,9 @@ Consult the [JavaScript documentation]({{ site.baseurl }}{% link _docs/17-javasc
 
 ### Site default teaser image
 
-To assign a fallback teaser image used in the "**Related Posts**" module, place a graphic in the `/assets/images/` directory and add the filename to `_config.yml` like so:
+To assign a fallback teaser image used in related posts, grid entries, homepage
+cards and enabled list thumbnails, place a graphic in `/assets/images/` and set
+its path in `_config.yml`:
 
 ```yaml
 teaser: /assets/images/500x300.png
@@ -191,6 +193,12 @@ This image can be overridden at anytime by applying the following to a document'
 header:
   teaser: /assets/images/my-awesome-post-teaser.jpg
 ```
+
+To enable thumbnails beside list entries, also set `list_teasers: true` in
+`_config.yml`. This defaults to `false`. Lists prefer a post's `header.teaser`,
+then `header.image`, then the site's `teaser`; entries without an image keep
+their usual text layout. See [thumbnails in list entries]({{ "/docs/layouts/#thumbnails-in-list-entries" | relative_url }})
+for details.
 
 <figure>
   <img src="{{ '/assets/images/mm-teaser-images-example.jpg' | relative_url }}" alt="teaser image example">

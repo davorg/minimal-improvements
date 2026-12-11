@@ -29,7 +29,7 @@ jobs:
       - name: Build gem
         run: bundle exec rake gem
 
-      - name: Check homepage layouts and pagination
+      - name: Check post lists, homepage layouts and pagination
         run: bundle exec ruby test/_scripts/home_layout.rb
 
       - name: Install test site dependencies

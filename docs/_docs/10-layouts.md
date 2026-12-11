@@ -371,6 +371,33 @@ paginate_path: /blog/page:num
 **Note:** By default, documents are shown in a list view. To change to a grid view add `entries_layout: grid` to the page's front matter. To increase the width of the main container, giving more space to the grid items also add `classes: wide` to the home page's YAML Front Matter.
 {: .notice--info}
 
+### Thumbnails in list entries
+
+To show small images beside entries in homepage, archive and collection lists,
+enable `list_teasers` in `_config.yml`:
+
+```yaml
+list_teasers: true
+teaser: /assets/images/default-teaser.jpg
+```
+
+The `teaser` setting is optional and specifies a site-wide fallback image. Add
+that file to your site, or leave the setting blank if you do not want a default.
+For each entry, the theme prefers `header.teaser`, then `header.image`, then the
+site's `teaser`. Provide a smaller `header.teaser` to avoid downloading a large
+header image for a thumbnail.
+
+Thumbnails sit beside the text, use a consistent 16:9 crop and scale with the
+available width. Images load lazily and reserve their aspect ratio to reduce
+layout shifts. The post title provides the accessible link. Thumbnails are
+decorative, with empty alternative text, and their duplicate links are omitted
+from keyboard and screen reader navigation.
+
+The option defaults to `false`. Entries without an available image retain their
+usual layout. It also applies to the normal list below a homepage feature and
+cards, including subsequent pagination pages. Grid, card and featured entries
+keep their existing presentation.
+
 ### Featured latest post and cards
 
 To highlight the newest post and show the next few posts as cards, configure

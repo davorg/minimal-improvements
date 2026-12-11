@@ -126,6 +126,39 @@
     margin: 0 0 4px;
     font-size: 0.6em;
   }
+
+  .archive__item--teaser {
+    display: grid;
+    grid-template-columns: clamp(80px, 25%, 160px) minmax(0, 1fr);
+    column-gap: 1em;
+    margin-block: 1.5em;
+
+    > .archive__item-teaser {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      align-self: start;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
+    }
+
+    > .archive__item-title,
+    > .page__meta,
+    > .archive__item-excerpt {
+      grid-column: 2;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    > .archive__item-title {
+      margin-top: 0;
+    }
+  }
 }
 
 /*

@@ -5,7 +5,7 @@ permalink: "/docs/history/"
 excerpt: Change log of enhancements and bug fixes made to the theme.
 sidebar:
   nav: docs
-last_modified_at: '2026-12-11T08:58:09+00:00'
+last_modified_at: '2026-12-11T09:10:45+00:00'
 toc: false
 ---
 
@@ -18,6 +18,14 @@ toc: false
 For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https://github.com/davorg/minimal-improvements/blob/main/CHANGELOG.upstream.md).
 
 ## Unreleased
+
+## 0.5.0 - 2026-12-11
+
+### Added
+
+- Optional thumbnails in list entries via `list_teasers`, using `header.teaser`,
+  `header.image` or the site-wide `teaser` fallback. Thumbnails are responsive,
+  consistently cropped and loaded lazily.
 
 ## 0.4.2 - 2026-12-11
 

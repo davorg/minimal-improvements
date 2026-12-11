@@ -9,7 +9,7 @@ Initially based on the upstream 4.27.3 development tree, and now incorporating a
 Use the remote theme method with Jekyll and the `jekyll-remote-theme` and `jekyll-include-cache` plugins installed and enabled:
 
 ```yaml
-remote_theme: davorg/minimal-improvements@v0.4.2
+remote_theme: davorg/minimal-improvements@v0.5.0
 plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
@@ -90,6 +90,20 @@ needed for new posts. See the [home layout documentation](docs/_docs/10-layouts.
 
 The default page size is now 10; existing sites with an explicit `paginate`
 setting retain their chosen size.
+
+## Thumbnails in post lists
+
+Enable thumbnails beside homepage and archive list entries in `_config.yml`:
+
+```yaml
+list_teasers: true
+teaser: /assets/images/default-teaser.jpg # optional; supply your own image
+```
+
+Images are chosen from `header.teaser`, then `header.image`, then the site's
+`teaser`. Without an available image, the entry keeps its usual text layout.
+Thumbnails are consistently cropped, responsive and loaded lazily. This option
+is off by default. See the [list thumbnail documentation](docs/_docs/10-layouts.md#thumbnails-in-list-entries).
 
 ## Development and contributions
 
