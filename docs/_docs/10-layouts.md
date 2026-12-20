@@ -889,15 +889,26 @@ sidebar:
 
 ## Social sharing links
 
-The `single` layout has an option to enable social links at the bottom of posts for sharing on Twitter, Facebook, and LinkedIn. Similar to the links found in the author sidebar, the theme ships with defaults for the most common social networks.
+The `single` layout can show links for sharing on X, Facebook, LinkedIn and Bluesky at the bottom of a post or page.
 
 ![default social share link buttons]({{ "/assets/images/mm-social-share-links-default.png" | relative_url }})
 
 To enable these links add `share: true` to a post or page's YAML Front Matter or use a [default](https://jekyllrb.com/docs/configuration/#front-matter-defaults) in your `_config.yml` to apply more globally.
 
-If you'd like to add, remove, or change the order of these default links you can do so by editing [`_includes/social-share.html`](https://github.com/mmistakes/minimal-mistakes/blob/master/_includes/social-share.html).
+Set `share_services` in `_config.yml` to choose the services and their order:
 
-Let's say you wanted to replace the LinkedIn button with a Reddit one. Simply replace the HTML with the following:
+```yaml
+share_services: [facebook, linkedin, bluesky]
+```
+
+The available services are `x`, `facebook`, `linkedin` and `bluesky`, in that
+order by default. A page's `share_services` replaces the site list. Use
+`share_services: []` to hide the widget, and `share: false` to disable it in
+a `single` layout. Unrecognised services are skipped. Custom layouts can pass
+a list to the include with `services=page.share_services`.
+
+To add a service outside this list, override `_includes/social-share.html`
+in your site. For example, a Reddit button could use the following markup:
 
 ```html
 {% raw %}<a href="https://www.reddit.com/submit?url={{ page.url | absolute_url | url_encode }}&title={{ page.title }}" class="btn" title="{{ site.data.ui-text[site.locale].share_on_label }} Reddit"><i class="fab fa-fw fa-reddit" aria-hidden="true"></i><span> Reddit</span></a>{% endraw %}

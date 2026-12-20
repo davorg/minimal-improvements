@@ -32,6 +32,9 @@ jobs:
       - name: Check post lists, homepage layouts and pagination
         run: bundle exec ruby test/_scripts/home_layout.rb
 
+      - name: Check AdSense and sharing widgets
+        run: bundle exec ruby test/_scripts/widgets.rb
+
       - name: Install test site dependencies
         working-directory: test
         run: bundle install

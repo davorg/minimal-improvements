@@ -177,6 +177,60 @@ head_scripts:
 Consult the [JavaScript documentation]({{ site.baseurl }}{% link _docs/17-javascript.md %}) for more information on working with theme scripts.
 {: .notice--info}
 
+### Google AdSense
+
+Set your publisher ID in `_config.yml` to add the AdSense loader to the page head.
+This is enough for [Auto ads](https://support.google.com/adsense/answer/12003870)
+when they are enabled in your AdSense account.
+
+```yaml
+adsense:
+  client: "ca-pub-0000000000000000"
+```
+
+The loader and ad units render in Jekyll's `production` environment by default.
+Set `adsense.environments` to a list of environments to change this. Set
+`adsense.enabled: false` to disable ads site-wide or `adsense: false` in a
+page's front matter to disable them on that page. If an existing head include
+already loads AdSense, remove the duplicate script when switching to this setting.
+
+For manual placements, add named units under `adsense.units` in `_config.yml`.
+Put shared settings under `adsense.defaults`.
+
+```yaml
+adsense:
+  client: "ca-pub-0000000000000000"
+  defaults:
+    format: auto
+    full_width_responsive: true
+  units:
+    article_bottom:
+      slot: "1234567890"
+      class: article-ad
+    in_feed:
+      slot: "0987654321"
+      format: fluid
+      layout: image-top
+      layout_key: "your-layout-key"
+      full_width_responsive: omit
+```
+
+Place a named unit or give a slot directly in a page, layout or Liquid include:
+
+```liquid
+{% raw %}{% include adsense.html unit="article_bottom" %}
+{% include adsense.html slot="2468013579" format="rectangle" full_width_responsive=false %}{% endraw %}
+```
+
+Include arguments take precedence over the named unit and site defaults. The
+supported options are `format`, `layout`, `layout_key`,
+`full_width_responsive`, `class` and `style`. The default style is
+`display:block`. For a fixed-size unit, use the style supplied by AdSense and
+set `format: false` and `full_width_responsive: omit` to clear inherited responsive
+attributes. Use `full_width_responsive: false` to send the attribute with a
+value of `false`. The [AdSense unit guide](https://support.google.com/adsense/answer/9190028)
+describes where to place ad units.
+
 ### Site default teaser image
 
 To assign a fallback teaser image used in related posts, grid entries, homepage

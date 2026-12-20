@@ -105,6 +105,16 @@ Images are chosen from `header.teaser`, then `header.image`, then the site's
 Thumbnails are consistently cropped, responsive and loaded lazily. This option
 is off by default. See the [list thumbnail documentation](docs/_docs/10-layouts.md#thumbnails-in-list-entries).
 
+## Sharing and AdSense
+
+Choose the sharing buttons with `share_services: [facebook, linkedin, bluesky]`.
+The order follows the list. Keep `share: true` on pages that should show the
+buttons. See the [sharing documentation](docs/_docs/10-layouts.md#social-sharing-links).
+
+Set `adsense.client` to your publisher ID to load the AdSense script in
+production. Use the `adsense.html` include to place individual ad units.
+See the [AdSense configuration guide](docs/_docs/05-configuration.md#google-adsense).
+
 ## Development and contributions
 
 Report issues and propose changes in the [Minimal Improvements repository](https://github.com/davorg/minimal-improvements). Branch from main. The upstream test site and development tooling are retained for now.

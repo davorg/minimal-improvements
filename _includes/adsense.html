@@ -1,0 +1,32 @@
+{%- assign adsense_client = site.adsense.client | strip -%}
+{%- assign adsense_environments = site.adsense.environments -%}
+{%- if adsense_environments == nil -%}
+  {%- assign adsense_environments = 'production' | split: ',' -%}
+{%- endif -%}
+{%- if adsense_client != '' and site.adsense.enabled != false and page.adsense != false and adsense_environments contains jekyll.environment -%}
+  {%- if include.loader -%}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_client | url_encode }}" crossorigin="anonymous"></script>
+  {%- else -%}
+    {%- assign adsense_unit = site.adsense.units[include.unit] -%}
+    {%- assign adsense_slot = include.slot | default: adsense_unit.slot -%}
+    {%- if adsense_slot and adsense_slot != empty -%}
+      {%- assign adsense_class = include.class | default: adsense_unit.class | default: site.adsense.defaults.class -%}
+      {%- assign adsense_style = include.style | default: adsense_unit.style | default: site.adsense.defaults.style | default: 'display:block' -%}
+<ins class="adsbygoogle{% if adsense_class %} {{ adsense_class | escape }}{% endif %}" style="{{ adsense_style | escape }}"
+     data-ad-client="{{ adsense_client | escape }}"
+     data-ad-slot="{{ adsense_slot | escape }}"
+      {%- assign adsense_options = 'format,layout,layout_key,full_width_responsive' | split: ',' -%}
+      {%- for option in adsense_options -%}
+        {%- assign setting = include[option] -%}
+        {%- if setting == nil -%}{%- assign setting = adsense_unit[option] -%}{%- endif -%}
+        {%- if setting == nil -%}{%- assign setting = site.adsense.defaults[option] -%}{%- endif -%}
+        {%- if option == 'full_width_responsive' and setting != nil and setting != 'omit' %}
+     data-full-width-responsive="{{ setting | escape }}"
+        {%- elsif option != 'full_width_responsive' and setting and setting != empty %}
+     data-ad-{{ option | replace: '_', '-' }}="{{ setting | escape }}"
+        {%- endif -%}
+      {%- endfor -%}></ins>
+<script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

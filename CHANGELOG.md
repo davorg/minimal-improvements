@@ -4,6 +4,11 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ## Unreleased
 
+### Added
+
+- Optional AdSense head loader and configurable ad units via the `adsense.html` include.
+- Ordered social sharing services configurable for the site or an individual page.
+
 ## 0.5.0 - 2026-12-11
 
 ### Added
