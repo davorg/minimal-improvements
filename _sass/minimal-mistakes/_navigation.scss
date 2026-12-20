@@ -450,6 +450,10 @@
     font-weight: bold;
   }
 
+  a[aria-current="page"] > .nav__sub-title {
+    text-decoration: underline;
+  }
+
   @include breakpoint(max-width $large - 1px) {
     position: relative;
     max-height: 0;

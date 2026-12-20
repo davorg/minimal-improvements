@@ -4,6 +4,10 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ## Unreleased
 
+### Fixed
+
+- Highlight the current page in top-level sidebar links and add `aria-current="page"` to current links at both levels.
+
 ## 0.6.1 - 2026-12-20
 
 ### Added

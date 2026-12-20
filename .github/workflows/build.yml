@@ -38,6 +38,9 @@ jobs:
       - name: Check footer notices
         run: bundle exec ruby test/_scripts/footer_notice.rb
 
+      - name: Check current links in the sidebar
+        run: bundle exec ruby test/_scripts/sidebar_navigation.rb
+
       - name: Install test site dependencies
         working-directory: test
         run: bundle install
