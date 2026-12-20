@@ -115,6 +115,13 @@ Set `adsense.client` to your publisher ID to load the AdSense script in
 production. Use the `adsense.html` include to place individual ad units.
 See the [AdSense configuration guide](docs/_docs/05-configuration.md#google-adsense).
 
+## Footer notice
+
+Add `footer.notice` in `_config.yml` to display a legal or attribution notice.
+Use a plain string or configure its content format, placement, and CSS classes.
+Pages can replace or hide the site notice. See the
+[footer notice configuration guide](docs/_docs/05-configuration.md#footer-notice).
+
 ## Development and contributions
 
 Report issues and propose changes in the [Minimal Improvements repository](https://github.com/davorg/minimal-improvements). Branch from main. The upstream test site and development tooling are retained for now.

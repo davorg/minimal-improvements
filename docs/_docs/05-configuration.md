@@ -1066,6 +1066,48 @@ footer:
 
 The above will result for example in `© 2013 - 2025 Minimal ...`. Note that `time` and `footer.since` also support values other than year numbers.
 
+### Footer notice
+
+Add a site-wide legal, attribution, or other notice under `footer.notice`.
+The simplest form displays escaped text between the footer links and copyright.
+
+```yaml
+footer:
+  notice: "Example Consulting is a trading name of Example Ltd."
+```
+
+Use a mapping to choose the format, position, or additional CSS classes.
+
+```yaml
+footer:
+  notice:
+    content: "Read our [privacy policy](/privacy/) for details."
+    format: markdown
+    placement: after_links
+    class: legal-notice
+```
+
+| Setting | Accepted values |
+| --- | --- |
+| `content` | A string. Use a YAML block scalar for multiple paragraphs. |
+| `format` | `text` (default), `markdown`, or `html`. Text is escaped. Use Markdown and HTML with trusted site content. |
+| `include` | A file path relative to `_includes/`, such as `legal/footer.html`. The include takes precedence over `content` and can use Liquid, including `page` and `include.locale`. |
+| `placement` | `before_links`, `after_links` (default), or `after_copyright`. With no footer links, the first two placements both appear above the copyright. |
+| `class` | A space-separated list of CSS classes added to the wrapper, which always has the `page__footer-notice` class. |
+| `enabled` | Set to `false` to suppress the notice while retaining its settings. |
+
+Use `footer_notice` in page front matter or Jekyll front matter defaults. It
+replaces the site notice as a whole, using the same string or mapping syntax.
+This lets you set different notices for individual pages or sections. For
+per-page translation with one shared notice configuration, an include can use
+the active locale to select text from a data file.
+
+```yaml
+footer_notice: false
+```
+
+An absent, disabled, or empty notice adds no wrapper to the footer.
+
 ## Reading files
 
 Nothing out of the ordinary here. `include` and `exclude` may be the only things you need to alter.

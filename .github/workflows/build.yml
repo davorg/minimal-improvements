@@ -35,6 +35,9 @@ jobs:
       - name: Check AdSense and sharing widgets
         run: bundle exec ruby test/_scripts/widgets.rb
 
+      - name: Check footer notices
+        run: bundle exec ruby test/_scripts/footer_notice.rb
+
       - name: Install test site dependencies
         working-directory: test
         run: bundle install
