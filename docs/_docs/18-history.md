@@ -5,7 +5,7 @@ permalink: "/docs/history/"
 excerpt: Change log of enhancements and bug fixes made to the theme.
 sidebar:
   nav: docs
-last_modified_at: '2026-12-20T10:48:03+00:00'
+last_modified_at: '2026-12-20T15:13:13+00:00'
 toc: false
 ---
 
@@ -18,6 +18,12 @@ toc: false
 For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https://github.com/davorg/minimal-improvements/blob/main/CHANGELOG.upstream.md).
 
 ## Unreleased
+
+## 0.6.2 - 2026-12-20
+
+### Fixed
+
+- Highlight the current page in top-level sidebar links and add `aria-current="page"` to current links at both levels.
 
 ## 0.6.1 - 2026-12-20
 
