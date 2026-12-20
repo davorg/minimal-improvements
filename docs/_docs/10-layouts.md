@@ -861,6 +861,8 @@ sidebar:
 **Note:** `nav: "docs"` references the `docs` key in `_data/navigation.yml` so make sure they match.
 {: .notice--info}
 
+The sidebar highlights the link for the current page and marks it with `aria-current="page"`. Use the page's permalink in the navigation data, including its trailing slash if present. The theme adds the site's `baseurl` when rendering the link.
+
 If you're adding a sidebar navigation menu to several pages the use of Front Matter Defaults is a better option. You can define them in `_config.yml` to avoid adding it to every page or post.
 
 **Sample sidebar nav default:**
