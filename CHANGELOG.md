@@ -4,6 +4,8 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ## Unreleased
 
+## 0.6.0 - 2026-12-20
+
 ### Added
 
 - Optional AdSense head loader and configurable ad units via the `adsense.html` include.

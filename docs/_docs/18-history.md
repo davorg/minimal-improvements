@@ -5,7 +5,7 @@ permalink: "/docs/history/"
 excerpt: Change log of enhancements and bug fixes made to the theme.
 sidebar:
   nav: docs
-last_modified_at: '2026-12-11T09:10:45+00:00'
+last_modified_at: '2026-12-20T09:59:57+00:00'
 toc: false
 ---
 
@@ -18,6 +18,13 @@ toc: false
 For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https://github.com/davorg/minimal-improvements/blob/main/CHANGELOG.upstream.md).
 
 ## Unreleased
+
+## 0.6.0 - 2026-12-20
+
+### Added
+
+- Optional AdSense head loader and configurable ad units via the `adsense.html` include.
+- Ordered social sharing services configurable for the site or an individual page.
 
 ## 0.5.0 - 2026-12-11
 
