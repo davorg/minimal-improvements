@@ -5,7 +5,7 @@ permalink: "/docs/history/"
 excerpt: Change log of enhancements and bug fixes made to the theme.
 sidebar:
   nav: docs
-last_modified_at: '2026-12-20T09:59:57+00:00'
+last_modified_at: '2026-12-20T10:48:03+00:00'
 toc: false
 ---
 
@@ -18,6 +18,12 @@ toc: false
 For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https://github.com/davorg/minimal-improvements/blob/main/CHANGELOG.upstream.md).
 
 ## Unreleased
+
+## 0.6.1 - 2026-12-20
+
+### Added
+
+- Optional footer notices with text, Markdown, HTML, or include content, configurable placement, and page-level overrides.
 
 ## 0.6.0 - 2026-12-20
 

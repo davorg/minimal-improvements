@@ -4,6 +4,8 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ## Unreleased
 
+## 0.6.1 - 2026-12-20
+
 ### Added
 
 - Optional footer notices with text, Markdown, HTML, or include content, configurable placement, and page-level overrides.
