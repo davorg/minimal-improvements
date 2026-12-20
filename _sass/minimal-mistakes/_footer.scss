@@ -49,6 +49,19 @@
   font-size: $type-size-7;
 }
 
+.page__footer-notice {
+  margin-block: 0.75em;
+  font-size: $type-size-7;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
 .page__footer-follow {
   ul {
     margin: 0;

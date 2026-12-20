@@ -1,4 +1,12 @@
 {% assign locale = include.locale | default: site.locale %}
+{% assign footer_notice = site.footer.notice %}
+{% if page.footer_notice != nil %}
+  {% assign footer_notice = page.footer_notice %}
+{% endif %}
+{% assign notice_placement = footer_notice.placement %}
+{% capture footer_notice_markup %}{% include footer/notice.html notice=footer_notice locale=locale %}{% endcapture %}
+
+{% if notice_placement == 'before_links' %}{{ footer_notice_markup }}{% endif %}
 {% unless site.atom_feed.hide %}
   {% assign show_atom = true %}
 {% endunless %}
@@ -24,4 +32,8 @@
 </div>
 {% endif %}
 
+{% unless notice_placement == 'before_links' or notice_placement == 'after_copyright' %}
+  {{ footer_notice_markup }}
+{% endunless %}
 <div class="page__footer-copyright">&copy; {% assign site_time = site.time | date: '%Y' %}{% if site.footer.since and site_time != site.footer.since %}{{ site.footer.since }} - {% endif %}{{ site_time }} <a href="{{ site.copyright_url | default: site.url }}">{{ site.copyright | default: site.title | escape_once | strip }}</a>. {{ site.data.ui-text[locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://github.com/davorg/minimal-improvements" rel="nofollow">Minimal Improvements</a>.</div>
+{% if notice_placement == 'after_copyright' %}{{ footer_notice_markup }}{% endif %}

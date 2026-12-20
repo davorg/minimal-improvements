@@ -1,0 +1,32 @@
+{%- assign notice = include.notice -%}
+{%- if notice and notice.enabled != false -%}
+  {%- capture notice_body -%}
+    {%- if notice.include and notice.include != empty -%}
+      {%- include {{ notice.include }} locale=include.locale -%}
+    {%- else -%}
+      {%- assign notice_string = notice | append: '' -%}
+      {%- if notice == notice_string -%}
+        {%- assign notice_content = notice -%}
+      {%- else -%}
+        {%- assign notice_content = notice.content -%}
+      {%- endif -%}
+      {%- assign notice_content = notice_content | strip -%}
+      {%- if notice_content != empty -%}
+        {%- case notice.format -%}
+          {%- when 'markdown' -%}
+            {{- notice_content | markdownify -}}
+          {%- when 'html' -%}
+            {{- notice_content -}}
+          {%- else -%}
+            <p>{{ notice_content | escape }}</p>
+        {%- endcase -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- assign notice_body = notice_body | strip -%}
+  {%- if notice_body != empty %}
+<div class="page__footer-notice{% if notice.class and notice.class != empty %} {{ notice.class | escape }}{% endif %}">
+  {{ notice_body }}
+</div>
+  {%- endif -%}
+{%- endif -%}
