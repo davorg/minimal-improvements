@@ -78,3 +78,28 @@ An individual document can override that default with `post_pagination: true`,
 or hide its own links with `post_pagination: false`. When the setting is absent,
 navigation behaves as before. This option also applies to posts, and is
 independent of numbered pagination on home and archive pages.
+
+## Entries by author
+
+Use the `documents-collection.html` include to show posts by an author on a team
+profile. Pass the author key used in the posts' `author` front matter, rather
+than their display name from `_data/authors.yml`:
+
+{% raw %}
+```liquid
+{% include documents-collection.html collection="posts" author="dave" type="list" %}
+```
+{% endraw %}
+
+The optional `author` filter also works with an explicit list of entries and
+with the existing sorting and rendering options:
+
+{% raw %}
+```liquid
+{% include documents-collection.html entries=site.posts author=page.author sort_by="title" sort_order="reverse" type="grid" %}
+```
+{% endraw %}
+
+Without `author`, all eligible entries are shown as before. Hidden documents
+remain excluded. The filter matches the `author` field; it does not resolve
+display names or search the separate `authors` field.

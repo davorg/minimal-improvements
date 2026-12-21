@@ -7,6 +7,7 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 ### Added
 
 - Optional `post_pagination: false` front matter setting to hide previous and next document links, including collection-wide defaults.
+- Optional `author` filter for the `documents-collection.html` include, for named collections and supplied entries.
 
 ## 0.6.2 - 2026-12-20
 

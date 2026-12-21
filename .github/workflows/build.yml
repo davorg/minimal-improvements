@@ -44,6 +44,9 @@ jobs:
       - name: Check document navigation settings
         run: bundle exec ruby test/_scripts/post_navigation.rb
 
+      - name: Check collection author filtering
+        run: bundle exec ruby test/_scripts/collection_author.rb
+
       - name: Install test site dependencies
         working-directory: test
         run: bundle install
