@@ -8,8 +8,8 @@ def build_styles(skin:, custom: false)
     destination = File.join(directory, "site")
     FileUtils.mkdir_p(source)
     if custom
-      FileUtils.mkdir_p(File.join(source, "_sass", "minimal-mistakes"))
-      File.write(File.join(source, "_sass", "minimal-mistakes", "_custom.scss"), <<~SCSS)
+      FileUtils.mkdir_p(File.join(source, "_sass", "minimal-improvements"))
+      File.write(File.join(source, "_sass", "minimal-improvements", "_custom.scss"), <<~SCSS)
         .site-extension {
           border-bottom: 1px solid $border-color;
           color: $muted-text-color;

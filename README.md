@@ -136,7 +136,7 @@ See the [icon configuration guide](docs/_docs/05-configuration.md#icons-and-web-
 
 ## Site customization
 
-Add site CSS rules in `_sass/minimal-mistakes/_custom.scss` to use the theme's
+Add site CSS rules in `_sass/minimal-improvements/_custom.scss` to use the theme's
 stylesheet entry point and selected skin without copying `main.scss`. Theme
 variables are available in the hook. See the
 [stylesheet documentation](docs/_docs/16-stylesheets.md#adding-site-styles).

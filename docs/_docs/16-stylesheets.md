@@ -42,7 +42,7 @@ minimal-mistakes
 
 ### Adding site styles
 
-Create `_sass/minimal-mistakes/_custom.scss` in your site to add custom rules
+Create `_sass/minimal-improvements/_custom.scss` in your site to add custom rules
 without copying `assets/css/main.scss`. The theme imports this optional hook
 after the selected skin and all theme styles. It works with both remote themes
 and local gem-based development; no extra plugin or configuration is required.
