@@ -122,6 +122,12 @@ Use a plain string or configure its content format, placement, and CSS classes.
 Pages can replace or hide the site notice. See the
 [footer notice configuration guide](docs/_docs/05-configuration.md#footer-notice).
 
+## Icons and web manifest
+
+Configure `head.icons`, `head.manifest` and `head.theme_color` to use your own
+favicon, Apple touch icon and manifest assets. Local links respect `baseurl`.
+See the [icon configuration guide](docs/_docs/05-configuration.md#icons-and-web-manifest).
+
 ## Development and contributions
 
 Add site CSS rules in `_sass/minimal-mistakes/_custom.scss` to use the theme's

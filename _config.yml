@@ -238,6 +238,14 @@ permalink: /:categories/:title/
 timezone: # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
+# Optional browser icons and manifest; supply your own assets.
+# head:
+#   icons:
+#     - url: /favicon.ico
+#       type: image/x-icon
+#   manifest: /site.webmanifest
+#   theme_color: "#ffffff"
+
 # Home page presentation (first page only)
 home:
   feature_latest: false

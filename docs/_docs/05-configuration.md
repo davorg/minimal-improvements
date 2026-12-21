@@ -162,6 +162,40 @@ If you don't set `repository` correctly you may see the following error when try
 
 For more information on how `site.github` data can be used with Jekyll check out [`github-metadata`'s documentation](https://github.com/jekyll/github-metadata).
 
+### Icons and web manifest
+
+Configure browser icons and a web manifest under `head` in `_config.yml`. Supply
+your own files; the theme does not generate icons or a manifest:
+
+```yaml
+head:
+  icons:
+    - url: /favicon.ico
+      type: image/x-icon
+    - url: /apple-touch-icon.png
+      rel: apple-touch-icon
+      sizes: 180x180
+    - url: /favicon-32x32.png
+      type: image/png
+      sizes: 32x32
+    - url: /safari-pinned-tab.svg
+      rel: mask-icon
+      color: "#5bbad5"
+  manifest: /site.webmanifest
+  theme_color: "#ffffff"
+```
+
+Each icon requires a non-blank `url`. Its `rel` defaults to `icon`; optional
+attributes are `type`, `sizes`, `color` and `media`. You can list multiple variants,
+including icons with a `media` query for a colour scheme. Local URLs include
+`baseurl`; absolute URLs remain unchanged. The manifest and theme colour are
+independent optional settings. Unconfigured or blank URLs emit no links.
+
+Only list assets that exist in your site. The theme does not check file existence,
+rewrite URLs inside the manifest, or add a default favicon. Keep
+`_includes/head/custom.html` for additional head markup; remove duplicate icon
+links from it when moving them into configuration.
+
 ### Site scripts
 
 Add scripts to the `<head>` or closing `</body>` elements by assigning paths to either `head_scripts` and/or `footer_scripts`.

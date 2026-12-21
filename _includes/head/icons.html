@@ -1,0 +1,22 @@
+{%- for icon in site.head.icons -%}
+  {%- assign icon_url = icon.url | default: '' | strip -%}
+  {%- if icon_url != empty %}
+    {%- assign icon_prefix = icon_url | slice: 0, 2 -%}
+    {%- unless icon_prefix == '//' -%}
+      {%- assign icon_url = icon_url | relative_url -%}
+    {%- endunless %}
+<link rel="{{ icon.rel | default: 'icon' | escape }}" href="{{ icon_url | escape }}"{% if icon.type %} type="{{ icon.type | escape }}"{% endif %}{% if icon.sizes %} sizes="{{ icon.sizes | escape }}"{% endif %}{% if icon.color %} color="{{ icon.color | escape }}"{% endif %}{% if icon.media %} media="{{ icon.media | escape }}"{% endif %}>
+  {%- endif -%}
+{%- endfor -%}
+{%- assign manifest_url = site.head.manifest | default: '' | strip -%}
+{%- if manifest_url != empty %}
+  {%- assign manifest_prefix = manifest_url | slice: 0, 2 -%}
+  {%- unless manifest_prefix == '//' -%}
+    {%- assign manifest_url = manifest_url | relative_url -%}
+  {%- endunless %}
+<link rel="manifest" href="{{ manifest_url | escape }}">
+{%- endif -%}
+{%- assign theme_color = site.head.theme_color | default: '' | strip -%}
+{%- if theme_color != empty %}
+<meta name="theme-color" content="{{ theme_color | escape }}">
+{%- endif %}

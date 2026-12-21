@@ -50,6 +50,9 @@ jobs:
       - name: Check site Sass extensions
         run: bundle exec ruby test/_scripts/sass_custom.rb
 
+      - name: Check icons and manifest links
+        run: bundle exec ruby test/_scripts/head_icons.rb
+
       - name: Install test site dependencies
         working-directory: test
         run: bundle install
