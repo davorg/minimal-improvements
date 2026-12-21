@@ -155,6 +155,35 @@ unpaginated = build_home(home: { "feature_latest" => true, "card_count" => 3 }, 
 check(first_page(unpaginated).size == 23, "Unpaginated homepage lost posts")
 check_pagination(unpaginated, (1..23).to_a)
 
+check(!baseline.fetch("index.html").include?('class="home__archive-link"'), "Unconfigured homepage archive link rendered")
+limited = build_home(home: { "post_limit" => 10, "archive_link" => { "url" => "/archive/", "label" => "All posts & news" } },
+                     paginate: nil, hidden: true, archives: true)
+check(first_page(limited).map { |entry| entry[:id] } == (2..11).to_a, "Limit must count ten visible posts")
+check(limited.fetch("index.html").include?('<a href="/preview/archive/">All posts &amp; news</a>'), "Archive URL or label incorrect")
+check(limited.fetch("index.html").index('class="home__archive-link"') > limited.fetch("index.html").rindex('class="list__item"'), "Archive link must follow posts")
+check(entries(limited.fetch("archive/index.html")).map { |entry| entry[:id] } == (2..23).to_a, "Homepage limit affected the archive")
+
+limited_sections = build_home(home: { "post_limit" => 10, "feature_latest" => true, "card_count" => 3 },
+                              paginate: nil, hidden: true)
+check(first_page(limited_sections).map { |entry| entry[:type] } == ["home-feature"] + ["home-card"] * 3 + ["list"] * 6, "Limit must include feature and cards")
+check(first_page(limited_sections).map { |entry| entry[:id] } == (2..11).to_a, "Limited sections skipped or repeated posts")
+
+paginated_limit = build_home(home: { "post_limit" => 3, "feature_latest" => true, "card_count" => 3,
+                                    "archive_link" => { "url" => "/archive/" } })
+check(first_page(paginated_limit).size == 10, "Homepage limit affected paginator size")
+check_pagination(paginated_limit, (1..23).to_a)
+check(paginated_limit.fetch("page2/index.html").include?('<a href="/preview/archive/">View the full archive</a>'), "Archive link should work independently on paginated pages")
+
+zero_limit = build_home(home: { "post_limit" => 0, "feature_latest" => true, "card_count" => 3 }, paginate: nil)
+check(first_page(zero_limit).empty?, "Zero limit should show no posts")
+check(!zero_limit.fetch("index.html").include?('class="home-cards"'), "Zero limit rendered empty cards")
+short_limit = build_home(home: { "post_limit" => 10 }, paginate: nil, count: 3)
+check(first_page(short_limit).map { |entry| entry[:id] } == [1, 2, 3], "Limit exceeded available posts")
+external_archive = build_home(home: { "archive_link" => { "url" => "https://example.org/archive/?x=1&y=2" } }, paginate: nil, count: 0)
+check(external_archive.fetch("index.html").include?('href="https://example.org/archive/?x=1&amp;y=2"'), "External archive URL changed")
+blank_archive = build_home(home: { "archive_link" => { "url" => " ", "label" => "No destination" } }, count: 0)
+check(!blank_archive.fetch("index.html").include?('class="home__archive-link"'), "Blank archive URL rendered a link")
+
 grid = build_home(home: { "feature_latest" => true, "card_count" => 3 }, entries_layout: "grid")
 check(first_page(grid).last[:type] == "grid", "Existing entries_layout must be respected")
 check(entries(grid.fetch("page2/index.html")).all? { |entry| entry[:type] == "grid" }, "Later grid pages changed")

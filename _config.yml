@@ -246,10 +246,14 @@ timezone: # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 #   manifest: /site.webmanifest
 #   theme_color: "#ffffff"
 
-# Home page presentation (first page only)
+# Home page presentation (feature and cards appear on the first page only)
 home:
   feature_latest: false
   card_count: 0
+  # post_limit: 10 # optional; only used without a paginator
+  # archive_link:
+  #   url: /archive/
+  #   label: View the full archive
 
 # Pagination with jekyll-paginate
 paginate: 10 # total posts per page, including the feature and cards

@@ -402,6 +402,38 @@ usual layout. It also applies to the normal list below a homepage feature and
 cards, including subsequent pagination pages. Grid, card and featured entries
 keep their existing presentation.
 
+### Homepage post limit and archive link
+
+For a homepage without pagination, limit the number of visible posts with
+`home.post_limit`. Add an optional link to an existing archive page below the
+posts with `home.archive_link`:
+
+```yaml
+home:
+  post_limit: 10
+  archive_link:
+    url: /archive/
+    label: View the full archive
+```
+
+Use a non-negative integer for `post_limit`; `0` shows no posts. Hidden posts
+are excluded before counting, and a featured post, cards and ordinary entries
+all count toward the same total. For example, a limit of ten with one feature
+and three cards leaves six ordinary entries. With no limit, all visible posts
+are shown on an unpaginated homepage.
+
+The post limit is ignored whenever a paginator is present: `paginate` continues
+to control the page size, with no posts skipped or removed from later pages.
+These options do not disable an existing paginator. On a remote-theme site
+that should not paginate, leave `jekyll-paginate` out of the enabled plugins.
+
+The archive link is independent of the limit and also works on paginated home
+pages. Its URL respects `baseurl` for local paths and preserves external URLs.
+The label defaults to "View the full archive"; it can also be translated with
+`archive_link_label` in `_data/ui-text.yml`. Omit the URL to hide the link. The
+theme does not create the destination page: keep or create an archive page
+using an existing archive layout such as `posts`.
+
 ### Featured latest post and cards
 
 To highlight the newest post and show the next few posts as cards, configure

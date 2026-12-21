@@ -91,6 +91,12 @@ needed for new posts. See the [home layout documentation](docs/_docs/10-layouts.
 The default page size is now 10; existing sites with an explicit `paginate`
 setting retain their chosen size.
 
+For an unpaginated homepage, set `home.post_limit: 10`.
+Optional `home.archive_link.url` and `home.archive_link.label` settings add a
+link below the posts. The limit counts featured posts, cards and list entries
+together, and is ignored when pagination is active. See the
+[homepage limit documentation](docs/_docs/10-layouts.md#homepage-post-limit-and-archive-link).
+
 ## Thumbnails in post lists
 
 Enable thumbnails beside homepage and archive list entries in `_config.yml`:
@@ -128,12 +134,22 @@ Configure `head.icons`, `head.manifest` and `head.theme_color` to use your own
 favicon, Apple touch icon and manifest assets. Local links respect `baseurl`.
 See the [icon configuration guide](docs/_docs/05-configuration.md#icons-and-web-manifest).
 
-## Development and contributions
+## Site customization
 
 Add site CSS rules in `_sass/minimal-mistakes/_custom.scss` to use the theme's
 stylesheet entry point and selected skin without copying `main.scss`. Theme
 variables are available in the hook. See the
 [stylesheet documentation](docs/_docs/16-stylesheets.md#adding-site-styles).
+
+Set `post_pagination: false` in front matter or collection defaults to hide
+previous and next document links without affecting numbered homepage pagination.
+See the [collection navigation guide](docs/_docs/13-collections.md#previous-and-next-document-links).
+
+Pass `author="author-key"` to `documents-collection.html` to filter a named
+collection or supplied entries by author. See the
+[author filter documentation](docs/_docs/13-collections.md#entries-by-author).
+
+## Development and contributions
 
 Report issues and propose changes in the [Minimal Improvements repository](https://github.com/davorg/minimal-improvements). Branch from main. The upstream test site and development tooling are retained for now.
 
