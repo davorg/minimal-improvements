@@ -19,7 +19,9 @@ Keep any other plugins your site needs. Remove an existing `theme:` or competing
 
 Versioned releases are available from the [GitHub releases page](https://github.com/davorg/minimal-improvements/releases). We recommend pinning your site to a specific release rather than tracking the development branch (`main`).
 
-Most existing Minimal Mistakes configuration and layouts remain applicable. See the [upstream documentation](https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/). A separate RubyGems package is not yet provided.
+Most existing Minimal Mistakes configuration and layouts remain applicable. See
+the [Minimal Improvements quick-start guide](docs/_docs/01-quick-start-guide.md).
+A separate RubyGems package is not yet provided.
 
 ## Historical WordPress comments
 
@@ -91,6 +93,12 @@ needed for new posts. See the [home layout documentation](docs/_docs/10-layouts.
 The default page size is now 10; existing sites with an explicit `paginate`
 setting retain their chosen size.
 
+For an unpaginated homepage, set `home.post_limit: 10`.
+Optional `home.archive_link.url` and `home.archive_link.label` settings add a
+link below the posts. The limit counts featured posts, cards and list entries
+together, and is ignored when pagination is active. See the
+[homepage limit documentation](docs/_docs/10-layouts.md#homepage-post-limit-and-archive-link).
+
 ## Thumbnails in post lists
 
 Enable thumbnails beside homepage and archive list entries in `_config.yml`:
@@ -121,6 +129,33 @@ Add `footer.notice` in `_config.yml` to display a legal or attribution notice.
 Use a plain string or configure its content format, placement, and CSS classes.
 Pages can replace or hide the site notice. See the
 [footer notice configuration guide](docs/_docs/05-configuration.md#footer-notice).
+
+## Icons and web manifest
+
+Configure `head.icons`, `head.manifest` and `head.theme_color` to use your own
+favicon, Apple touch icon and manifest assets. Local links respect `baseurl`.
+See the [icon configuration guide](docs/_docs/05-configuration.md#icons-and-web-manifest).
+
+## Site customization
+
+Choose a skin with `minimal_improvements_skin`. The legacy
+`minimal_mistakes_skin` setting remains supported; the new name takes precedence
+when both are set. New Sass entry points can import `minimal-improvements` and
+`minimal-improvements/skins/SKIN`. Existing `minimal-mistakes` imports and partial
+overrides continue to work. See the [upgrade guide](docs/_docs/04-upgrading.md#existing-names-and-customisations).
+
+Add site CSS rules in `_sass/minimal-improvements/_custom.scss` to use the theme's
+stylesheet entry point and selected skin without copying `main.scss`. Theme
+variables are available in the hook. See the
+[stylesheet documentation](docs/_docs/16-stylesheets.md#adding-site-styles).
+
+Set `post_pagination: false` in front matter or collection defaults to hide
+previous and next document links without affecting numbered homepage pagination.
+See the [collection navigation guide](docs/_docs/13-collections.md#previous-and-next-document-links).
+
+Pass `author="author-key"` to `documents-collection.html` to filter a named
+collection or supplied entries by author. See the
+[author filter documentation](docs/_docs/13-collections.md#entries-by-author).
 
 ## Development and contributions
 

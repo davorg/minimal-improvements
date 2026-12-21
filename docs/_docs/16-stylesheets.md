@@ -2,16 +2,22 @@
 title: "Stylesheets"
 permalink: /docs/stylesheets/
 excerpt: "Instructions for customizing and building the theme's stylesheets."
-last_modified_at: 2018-11-25T19:47:43-05:00
+last_modified_at: 2026-12-21
 toc: true
 ---
 
-The theme's `assets/css/main.css` file is built from several SCSS partials located in [`_sass/`](https://github.com/mmistakes/minimal-mistakes/tree/master/_sass) and is structured as follows:
+The theme's `assets/css/main.css` file is built from several SCSS partials located in [`_sass/`](https://github.com/davorg/minimal-improvements/tree/main/_sass) and is structured as follows:
 
 ```bash
-minimal-mistakes
+minimal-improvements
 ├── _sass
-|  └── minimal-mistakes
+|  ├── minimal-improvements.scss # preferred theme entry point
+|  ├── minimal-improvements
+|  |  ├── _custom.scss         # optional site styles
+|  |  ├── _theme.scss          # compatibility bridge
+|  |  └── skins                # preferred skin entry points
+|  ├── minimal-mistakes.scss   # inherited entry point, still supported
+|  └── minimal-mistakes        # inherited partials and override paths
 |     ├── vendor               # vendor SCSS partials
 |     |   ├── breakpoint       # media query mixins
 |     |   ├── magnific-popup   # Magnific Popup lightbox
@@ -40,20 +46,49 @@ minimal-mistakes
 
 ## Customizing
 
+### Adding site styles
+
+Create `_sass/minimal-improvements/_custom.scss` in your site to add custom rules
+without copying `assets/css/main.scss`. The theme imports this optional hook
+after the selected skin and all theme styles. It works with both remote themes
+and local gem-based development; no extra plugin or configuration is required.
+
+Skin and theme variables are available directly:
+
+```scss
+.site-review {
+  border-bottom: 1px solid $border-color;
+  color: $muted-text-color;
+}
+```
+
+Rules in this file can override earlier theme rules through the normal CSS
+cascade. The hook runs after the theme has compiled, so changing a Sass variable
+there does not change CSS that has already been generated. To change variables
+before the theme loads, use the entry point override described below.
+
+When migrating an existing site, move only the additional rules into this hook
+and remove the local `assets/css/main.scss` if it only repeated the theme imports.
+Do not put YAML front matter in the Sass partial. Sites without a custom file
+use the theme's empty hook and keep their existing styles.
+
+### Overriding theme variables and partials
+
 To override the default [Sass](http://sass-lang.com/guide) (located in theme's
 `_sass` directory), do one of the following:
 
-1. Copy directly from the Minimal Mistakes theme gem
+1. Copy from a local Minimal Improvements development gem
 
-   - Go to your local Minimal Mistakes gem installation directory (run
-     `bundle show minimal-mistakes-jekyll` to get the path to it).
+   - Go to your local Minimal Improvements gem installation directory (run
+     `bundle info minimal-improvements-jekyll` to get the path to it). The gem is
+     not yet published to RubyGems; remote-theme users should use option 2.
    - Copy the contents of `/assets/css/main.scss` from there to
      `<your_project>`.
    - Customize what you want inside `<your_project>/assets/css/main.scss`.
 
 2. Copy from this repo.
 
-   - Copy the contents of [assets/css/main.scss](https://github.com/mmistakes/minimal-mistakes/blob/master/assets/css/main.scss)
+   - Copy the contents of [assets/css/main.scss](https://github.com/davorg/minimal-improvements/blob/main/assets/css/main.scss)
      to `<your_project>`.
    - Customize what you want inside `<your_project/assets/css/main.scss`.
 
@@ -70,6 +105,12 @@ $link-color: red;
 ```
 
 Before any `@import` lines.
+
+Use `@import "minimal-improvements"` for the theme and
+`@import "minimal-improvements/skins/SKIN"` for a skin. The inherited
+`minimal-mistakes` imports and partial directory remain available so existing
+site overrides keep working. The new entry points forward to those compatible
+partials; there is no duplicate copy of the theme CSS.
 
 ### Paragraph indention
 
@@ -102,7 +143,7 @@ Sans-serif fonts have been used for most of the type, with serifs reserved for c
 
 Not a fan of the refreshed typography of the theme and want to revert back an older version? Easy enough.
 
-**1.** Add this Google Fonts script to [`_includes/head/custom.html`](https://github.com/mmistakes/minimal-mistakes/blob/master/_includes/head/custom.html):
+**1.** Add this Google Fonts script to [`_includes/head/custom.html`](https://github.com/davorg/minimal-improvements/blob/main/_includes/head/custom.html):
 
 ```html
 <link href="https://fonts.googleapis.com/css?family=PT+Sans+Narrow:400,700|PT+Serif:400,700,400italic" rel="stylesheet" type="text/css">

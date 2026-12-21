@@ -1,0 +1,3 @@
+// Keep this bridge nested: a sibling import would prefer the theme's legacy
+// entry point over an existing site _sass/minimal-mistakes.scss override.
+@import "minimal-mistakes";

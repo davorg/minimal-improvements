@@ -9,6 +9,12 @@ toc: true
 toc_label: "Getting Started"
 ---
 
+This historical post describes an upstream Minimal Mistakes release. Use the
+[Minimal Improvements installation guide]({{ "/docs/quick-start-guide/" | relative_url }})
+for this theme.
+{: .notice--info}
+
+
 Jekyll [themes distributed as Ruby gems](http://jekyllrb.com/docs/themes/) are finally here to make installing and upgrading much easier. Gone are the days of forking a repo just to "install it". Or dealing with merge conflicts when pulling in upstream commits to "upgrade it".
 
 If you're interested in testing out Minimal Mistakes as a gemified theme read on. There are a few caveats though:

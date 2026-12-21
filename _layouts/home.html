@@ -11,6 +11,10 @@ layout: archive
   {% assign posts = paginator.posts %}
 {% else %}
   {% assign posts = site.posts %}
+  {% if site.home.post_limit != nil %}
+    {% assign home_post_limit = site.home.post_limit | plus: 0 | at_least: 0 | floor %}
+    {% assign posts = posts | where_exp: "post", "post.hidden != true" | slice: 0, home_post_limit %}
+  {% endif %}
 {% endif %}
 
 {% assign home_page_number = paginator.page | default: 1 %}
@@ -46,3 +50,12 @@ layout: archive
 </div>
 
 {% include paginator.html locale=locale %}
+
+{% assign home_archive_url = site.home.archive_link.url | default: '' | strip %}
+{% if home_archive_url != empty %}
+  {% assign home_archive_prefix = home_archive_url | slice: 0, 2 %}
+  {% unless home_archive_prefix == '//' %}
+    {% assign home_archive_url = home_archive_url | relative_url %}
+  {% endunless %}
+  <p class="home__archive-link"><a href="{{ home_archive_url | escape }}">{{ site.home.archive_link.label | default: site.data.ui-text[locale].archive_link_label | default: 'View the full archive' | escape }}</a></p>
+{% endif %}

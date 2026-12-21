@@ -4,11 +4,11 @@ classes: wide
 permalink: "/docs/faq/"
 sidebar:
   nav: docs
-last_modified_at: '2024-04-24T00:51:32+08:00'
+last_modified_at: 2026-12-21
 toc: false
 ---
 
-This page is still under construction. Meanwhile, check out existing [issues](https://github.com/mmistakes/minimal-mistakes/issues) and [discussions](https://github.com/mmistakes/minimal-mistakes/discussions) to see if your question has already been asked before.
+This page is still under construction. Meanwhile, check out existing [issues](https://github.com/davorg/minimal-improvements/issues) and [discussions](https://github.com/davorg/minimal-improvements/discussions) to see if your question has already been asked before.
 {: .notice--primary }
 
 - `'require': cannot load such file -- webrick (LoadError)`

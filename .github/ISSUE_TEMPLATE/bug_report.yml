@@ -1,16 +1,16 @@
 name: Bug Report
-description: There is something wrong with the theme. 99% of the time you should select Support below.
+description: Report a reproducible problem with Minimal Improvements.
 body:
   - type: markdown
     attributes:
       value: |
         Before opening a new issue please:
 
-        - Verify you have the latest versions of Jekyll and Minimal Mistakes
-          installed by running `bundle update`.
+        - Check your Minimal Improvements release pin and review the changelog.
+          Run `bundle update` when updating your Ruby dependencies.
         - Thoroughly read the theme's documentation at
-          https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/
-        - Search all issues at https://github.com/mmistakes/minimal-mistakes/issues
+          https://github.com/davorg/minimal-improvements/blob/main/docs/_docs/01-quick-start-guide.md
+        - Search all issues at https://github.com/davorg/minimal-improvements/issues
           for solutions and to avoid duplication.
         - Ask for help at https://talk.jekyllrb.com/
 
@@ -24,12 +24,10 @@ body:
         Please include theme version, Jekyll version, public git repository, whether
         you are hosting with GitHub Pages, and the operating system you tested with.
 
-        Issues without a link to a public repository or ZIP file will likely go ignored.
-        Being able to see your actual files is necessary to troubleshoot, as most
-        issues stem from invalid/missing YAML Front Matter, a mis-configured _config.yml
-        file, or problematic site content.
+        A small public example or relevant configuration helps us reproduce the problem.
+        Remove credentials and private content before sharing files.
       value: |-
-        - Minimal Mistakes version:
+        - Minimal Improvements version:
         - Ruby gem or remote theme version:
         - Jekyll version:
         - Git repository URL:
