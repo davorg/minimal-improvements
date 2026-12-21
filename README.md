@@ -9,7 +9,7 @@ Initially based on the upstream 4.27.3 development tree, and now incorporating a
 Use the remote theme method with Jekyll and the `jekyll-remote-theme` and `jekyll-include-cache` plugins installed and enabled:
 
 ```yaml
-remote_theme: davorg/minimal-improvements@v0.6.2
+remote_theme: davorg/minimal-improvements@v1.0.0
 plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
@@ -18,6 +18,11 @@ plugins:
 Keep any other plugins your site needs. Remove an existing `theme:` or competing `remote_theme:` setting. The main branch is currently a development version.
 
 Versioned releases are available from the [GitHub releases page](https://github.com/davorg/minimal-improvements/releases). We recommend pinning your site to a specific release rather than tracking the development branch (`main`).
+
+Version 1.0.0 is the first stable Minimal Improvements release. Documented
+configuration, layouts and extension points remain compatible across 1.x;
+intentional breaking changes require a new major version. Existing legacy skin
+settings and Sass imports remain supported.
 
 Most existing Minimal Mistakes configuration and layouts remain applicable. See
 the [Minimal Improvements quick-start guide](docs/_docs/01-quick-start-guide.md).

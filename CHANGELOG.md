@@ -4,6 +4,11 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ## Unreleased
 
+## 1.0.0 - 2026-12-21
+
+First stable release of Minimal Improvements. Existing configuration, Sass imports
+and site overrides remain supported.
+
 ### Added
 
 - Optional `post_pagination: false` front matter setting to hide previous and next document links, including collection-wide defaults.

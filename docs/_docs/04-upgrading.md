@@ -6,6 +6,14 @@ last_modified_at: 2026-12-21
 toc: true
 ---
 
+## Stable releases
+
+Version 1.0.0 is the first stable Minimal Improvements release. Documented
+configuration, layouts and extension points remain compatible across 1.x.
+Intentional breaking changes require a new major version; compatible features
+use minor releases and fixes use patch releases. Existing legacy names remain
+supported as described below.
+
 ## Remote theme
 
 Choose a version from the [Minimal Improvements releases](https://github.com/davorg/minimal-improvements/releases)

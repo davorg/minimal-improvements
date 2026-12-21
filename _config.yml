@@ -11,7 +11,7 @@
 # https://github.com/davorg/minimal-improvements/blob/main/docs/_docs/01-quick-start-guide.md
 
 # theme                  : "minimal-improvements-jekyll"
-# remote_theme           : "davorg/minimal-improvements@v0.6.2"
+# remote_theme           : "davorg/minimal-improvements@v1.0.0"
 minimal_improvements_skin: # defaults to "default"; minimal_mistakes_skin remains supported
 # Other skins: "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise", "catppuccin_latte", "catppuccin_mocha"
 

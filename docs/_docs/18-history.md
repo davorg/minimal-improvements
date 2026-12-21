@@ -5,7 +5,7 @@ permalink: "/docs/history/"
 excerpt: Change log of enhancements and bug fixes made to the theme.
 sidebar:
   nav: docs
-last_modified_at: '2026-12-21T11:10:01+00:00'
+last_modified_at: '2026-12-21T11:41:43+00:00'
 toc: false
 ---
 
@@ -18,6 +18,11 @@ toc: false
 For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https://github.com/davorg/minimal-improvements/blob/main/CHANGELOG.upstream.md).
 
 ## Unreleased
+
+## 1.0.0 - 2026-12-21
+
+First stable release of Minimal Improvements. Existing configuration, Sass imports
+and site overrides remain supported.
 
 ### Added
 
