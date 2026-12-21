@@ -47,6 +47,9 @@ jobs:
       - name: Check collection author filtering
         run: bundle exec ruby test/_scripts/collection_author.rb
 
+      - name: Check site Sass extensions
+        run: bundle exec ruby test/_scripts/sass_custom.rb
+
       - name: Install test site dependencies
         working-directory: test
         run: bundle install

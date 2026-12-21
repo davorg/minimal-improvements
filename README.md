@@ -124,6 +124,11 @@ Pages can replace or hide the site notice. See the
 
 ## Development and contributions
 
+Add site CSS rules in `_sass/minimal-mistakes/_custom.scss` to use the theme's
+stylesheet entry point and selected skin without copying `main.scss`. Theme
+variables are available in the hook. See the
+[stylesheet documentation](docs/_docs/16-stylesheets.md#adding-site-styles).
+
 Report issues and propose changes in the [Minimal Improvements repository](https://github.com/davorg/minimal-improvements). Branch from main. The upstream test site and development tooling are retained for now.
 
 ## Credits and licence

@@ -1,0 +1,48 @@
+require "fileutils"
+require "jekyll"
+require "tmpdir"
+
+def build_styles(skin:, custom: false)
+  Dir.mktmpdir("minimal-sass-custom-") do |directory|
+    source = File.join(directory, "source")
+    destination = File.join(directory, "site")
+    FileUtils.mkdir_p(source)
+    if custom
+      FileUtils.mkdir_p(File.join(source, "_sass", "minimal-mistakes"))
+      File.write(File.join(source, "_sass", "minimal-mistakes", "_custom.scss"), <<~SCSS)
+        .site-extension {
+          border-bottom: 1px solid $border-color;
+          color: $muted-text-color;
+        }
+        .page__footer { outline: 3px solid #123456; }
+      SCSS
+    end
+    settings = Jekyll.configuration(
+      "config" => [], "source" => source, "destination" => destination,
+      "theme" => "minimal-improvements-jekyll", "quiet" => true,
+      "minimal_mistakes_skin" => skin, "sass" => { "style" => "expanded" }
+    )
+    Jekyll::Site.new(settings).process
+    File.read(File.join(destination, "assets", "css", "main.css"))
+  end
+end
+
+baseline = build_styles(skin: "default")
+raise "Missing theme styles" unless baseline.include?(".page__footer")
+raise "Default hook emitted custom styles" if baseline.include?(".site-extension")
+
+skins = Dir.glob(File.expand_path("../../_sass/minimal-mistakes/skins/_*.scss", __dir__))
+skins.each do |path|
+  skin = File.basename(path, ".scss").delete_prefix("_")
+  css = build_styles(skin: skin, custom: true)
+  custom_rules = css[/\.site-extension\s*\{([^}]+)\}/, 1]
+  raise "Site hook missing for #{skin}" unless custom_rules
+  raise "Skin tokens unavailable for #{skin}" unless custom_rules.include?("border-bottom: 1px solid") &&
+                                                          custom_rules.include?("color:") && !custom_rules.include?("$")
+  footer_rules = css.scan(/\.page__footer\s*\{([^}]+)\}/).flatten
+  raise "Hook must follow theme CSS for #{skin}" unless footer_rules.size >= 2 &&
+                                                        footer_rules.last.include?("outline: 3px solid #123456")
+end
+raise "No skins checked" if skins.empty?
+
+puts "Site Sass extension checks passed for #{skins.size} skins."

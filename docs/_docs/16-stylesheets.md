@@ -40,6 +40,34 @@ minimal-mistakes
 
 ## Customizing
 
+### Adding site styles
+
+Create `_sass/minimal-mistakes/_custom.scss` in your site to add custom rules
+without copying `assets/css/main.scss`. The theme imports this optional hook
+after the selected skin and all theme styles. It works with both remote themes
+and local gem-based development; no extra plugin or configuration is required.
+
+Skin and theme variables are available directly:
+
+```scss
+.site-review {
+  border-bottom: 1px solid $border-color;
+  color: $muted-text-color;
+}
+```
+
+Rules in this file can override earlier theme rules through the normal CSS
+cascade. The hook runs after the theme has compiled, so changing a Sass variable
+there does not change CSS that has already been generated. To change variables
+before the theme loads, use the entry point override described below.
+
+When migrating an existing site, move only the additional rules into this hook
+and remove the local `assets/css/main.scss` if it only repeated the theme imports.
+Do not put YAML front matter in the Sass partial. Sites without a custom file
+use the theme's empty hook and keep their existing styles.
+
+### Overriding theme variables and partials
+
 To override the default [Sass](http://sass-lang.com/guide) (located in theme's
 `_sass` directory), do one of the following:
 
