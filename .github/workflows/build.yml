@@ -41,6 +41,9 @@ jobs:
       - name: Check current links in the sidebar
         run: bundle exec ruby test/_scripts/sidebar_navigation.rb
 
+      - name: Check document navigation settings
+        run: bundle exec ruby test/_scripts/post_navigation.rb
+
       - name: Install test site dependencies
         working-directory: test
         run: bundle install

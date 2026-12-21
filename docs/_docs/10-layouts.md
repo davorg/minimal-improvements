@@ -107,6 +107,10 @@ The layout you'll likely use the most --- sidebar and main content combo.
 
 Assign with `layout: single` , or better yet apply as a [Front Matter default]({{ "/docs/configuration/#front-matter-defaults" | relative_url }}) in `_config.yml`.
 
+Set `post_pagination: false` to hide previous and next document links. You can
+apply it to a whole collection using [front matter defaults]({{ "/docs/collections/#previous-and-next-document-links" | relative_url }}).
+Numbered homepage and archive pagination is controlled separately.
+
 ### Wide page
 
 To expand the main content to the right, filling the space of what is normally occupied by the table of contents. Add the following to a post or page's YAML Front Matter:

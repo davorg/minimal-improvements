@@ -4,6 +4,10 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 
 ## Unreleased
 
+### Added
+
+- Optional `post_pagination: false` front matter setting to hide previous and next document links, including collection-wide defaults.
+
 ## 0.6.2 - 2026-12-20
 
 ### Fixed

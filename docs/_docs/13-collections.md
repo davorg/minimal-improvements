@@ -57,3 +57,24 @@ classes: wide
 And then create portfolio content like [`_portfolio/foo-bar-website.md`](https://github.com/{{ site.repository }}/blob/master/docs/_portfolio/foo-bar-website.md), to end up with something like this.
 
 ![portfolio collection example]({{ "/assets/images/mm-portfolio-collection-example.jpg" | relative_url }})
+
+## Previous and next document links
+
+The `single` layout shows previous and next links when Jekyll supplies neighbouring
+documents. To hide them for a collection, set `post_pagination: false` in its
+front matter defaults:
+
+```yaml
+defaults:
+  - scope:
+      path: ""
+      type: portfolio
+    values:
+      layout: single
+      post_pagination: false
+```
+
+An individual document can override that default with `post_pagination: true`,
+or hide its own links with `post_pagination: false`. When the setting is absent,
+navigation behaves as before. This option also applies to posts, and is
+independent of numbered pagination on home and archive pages.
