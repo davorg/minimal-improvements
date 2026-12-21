@@ -1,9 +1,13 @@
 ---
 title: "License"
 permalink: /docs/license/
-excerpt: "License for Minimal Mistakes Jekyll Theme."
-last_modified_at: 2018-01-10T11:22:01-05:00
+excerpt: "Licence and upstream notices for Minimal Improvements."
+last_modified_at: 2026-12-21
 ---
+
+Minimal Improvements retains the MIT licence and third-party notices inherited
+from Minimal Mistakes. See the [project licence](https://github.com/davorg/minimal-improvements/blob/main/LICENSE)
+for the full contributor copyright statement.
 
 The MIT License (MIT)
 

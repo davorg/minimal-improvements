@@ -1,22 +1,26 @@
 ---
 title: "Contributing"
 permalink: /docs/contributing/
-excerpt: "How you can contribute to make this theme better."
-last_modified_at: 2017-03-22T09:51:05-04:00
+excerpt: "Contribute fixes, features and documentation to Minimal Improvements."
+last_modified_at: 2026-12-21
 ---
 
-Having trouble working with the theme? Found a typo in the documentation? Interested in adding a feature or [fixing a bug](https://github.com/mmistakes/minimal-mistakes/issues)? Then by all means [submit an issue](https://github.com/mmistakes/minimal-mistakes/issues/new) or [pull request](https://help.github.com/articles/using-pull-requests/). If this is your first pull request, it may be helpful to read up on the [GitHub Flow](https://guides.github.com/introduction/flow/) first.
+Report bugs and propose features in the [Minimal Improvements issue tracker](https://github.com/davorg/minimal-improvements/issues).
+For questions, use this repository's [discussions](https://github.com/davorg/minimal-improvements/discussions)
+or [Jekyll Talk](https://talk.jekyllrb.com/) for general Jekyll help.
 
-Minimal Mistakes has been designed as a base for you to customize and fit your site's unique needs. Please keep this in mind when requesting features and/or submitting pull requests. If it's not something that most people will use, I probably won't consider it. When in doubt ask. 
-
-This goes for author sidebar links and "share button" additions -- I have no intention of merging in every possibly option, the essentials are there to get you started :smile:.
+Include the theme release or commit, Jekyll and Ruby versions, relevant configuration,
+and a reproducible example when reporting a problem. Avoid sharing credentials.
 
 ## Pull requests
 
-When submitting a pull request:
+1. Create a branch from `main` in this repository or your fork.
+2. Make the change, including documentation and relevant rendering checks.
+3. Run the applicable checks in `.github/workflows/build.yml` and build the test site.
+4. Open a pull request describing the resulting behaviour and validation.
 
-1. Clone the repo.
-2. Create a branch off of `master` and give it a meaningful name (e.g. `my-awesome-new-feature`) and describe the feature or fix.
-3. Open a pull request on GitHub.
+The `docs` directory contains the documentation and demo site; `test` contains
+fixtures and rendering checks. Keep site-specific content in consumer repositories.
 
-Theme documentation and demo pages can be found in the [`/docs`](https://github.com/{{ site.repository }}/blob/master/docs) folder if you'd like to tackle any "low-hanging fruit" like fixing typos, bad grammar, etc.
+Minimal Improvements is based on Minimal Mistakes. Preserve upstream copyright,
+licence notices and third-party credits when editing inherited code.

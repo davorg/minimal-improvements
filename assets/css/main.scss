@@ -5,6 +5,6 @@ search: false
 
 @charset "utf-8";
 
-@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
-@import "minimal-mistakes"; // main partials
+@import "minimal-improvements/skins/{{ site.minimal_improvements_skin | default: site.minimal_mistakes_skin | default: 'default' }}"; // skin
+@import "minimal-improvements"; // main partials
 @import "minimal-improvements/custom"; // optional site styles

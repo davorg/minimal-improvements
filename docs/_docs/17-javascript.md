@@ -2,13 +2,13 @@
 title: "JavaScript"
 permalink: /docs/javascript/
 excerpt: "Instructions for customizing and building the theme's scripts."
-last_modified_at: 2021-07-23T09:33:35-04:00
+last_modified_at: 2026-12-21
 ---
 
-The theme's `assets/js/main.min.js` script is built from several vendor, jQuery plugins, and other scripts found in [`assets/js/`](https://github.com/mmistakes/minimal-mistakes/tree/master/assets/js).
+The theme's `assets/js/main.min.js` script is built from several vendor, jQuery plugins, and other scripts found in [`assets/js/`](https://github.com/davorg/minimal-improvements/tree/main/assets/js).
 
 ```bash
-minimal mistakes
+minimal-improvements
 ├── assets
 |  ├── js
 |  |  ├── plugins
@@ -27,9 +27,9 @@ minimal mistakes
 
 ## Customizing
 
-To modify or add your own scripts include them in [`assets/js/_main.js`](https://github.com/mmistakes/minimal-mistakes/blob/master/assets/js/_main.js) and then rebuild using `bundle exec rake js`. See below for more details.
+To modify or add your own scripts include them in [`assets/js/_main.js`](https://github.com/davorg/minimal-improvements/blob/main/assets/js/_main.js) and then rebuild using `bundle exec rake js`. See below for more details.
 
-If you add additional scripts to `assets/js/plugins/` and would like them concatenated with the others, be sure to update the `uglify` script in [`package.json`](https://github.com/mmistakes/minimal-mistakes/blob/master/package.json). Same goes for scripts that you remove.
+The `js` task in [`Rakefile`](https://github.com/davorg/minimal-improvements/blob/main/Rakefile) includes files in `assets/js/plugins/` automatically. Update that task if you need a different input order or additional locations.
 
 You can also add scripts to the `<head>` or closing `</body>` elements by adding paths to following arrays in `_config.yml`.
 
@@ -60,7 +60,7 @@ To get started:
 2. `cd` to the root of your project.
 3. Install all of the dependencies by running `npm install`.
 
-**Note:** If you upgraded from a previous version of the theme be sure you copied over [`package.json`](https://github.com/{{ site.repository }}/blob/master/package.json) prior to running `npm install`.
+**Note:** If you upgraded from a previous version of the theme be sure you copied over [`package.json`](https://github.com/{{ site.repository }}/blob/main/package.json) prior to running `npm install`.
 {: .notice--warning}
 
 If all goes well, running `bundle exec rake js` will compress/concatenate `_main.js` and all plugin scripts into `main.min.js`.

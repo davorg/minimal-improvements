@@ -8,11 +8,12 @@
 # Theme Settings
 #
 # Review documentation to determine if you should use `theme` or `remote_theme`
-# https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/#installing-the-theme
+# https://github.com/davorg/minimal-improvements/blob/main/docs/_docs/01-quick-start-guide.md
 
 # theme                  : "minimal-improvements-jekyll"
 # remote_theme           : "davorg/minimal-improvements@v0.6.2"
-minimal_mistakes_skin    : "default" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise", "catppuccin_latte", "catppuccin_mocha"
+minimal_improvements_skin: # defaults to "default"; minimal_mistakes_skin remains supported
+# Other skins: "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise", "catppuccin_latte", "catppuccin_mocha"
 
 # Site Settings
 locale                   : "en-US"
@@ -22,9 +23,9 @@ title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : "Your Name"
 description              : "An amazing website."
-url                      : # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+url                      : # the base hostname & protocol for your site e.g. "https://example.com"
 baseurl                  : # the subpath of your site, e.g. "/blog"
-repository               : # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
+repository               : # GitHub username/repo-name e.g. "davorg/minimal-improvements"
 teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
 list_teasers             : false # show thumbnails beside list entries
 logo                     : # path of logo image to display in the masthead, e.g. "/assets/images/88x88.png"
@@ -189,15 +190,15 @@ exclude:
   - gulpfile.js
   - LICENSE
   - log
-  - minimal-mistakes-jekyll.gemspec
+  - minimal-improvements-jekyll.gemspec
   - node_modules
   - package.json
   - package-lock.json
   - Rakefile
   - README
   - tmp
-  - /docs # ignore Minimal Mistakes /docs
-  - /test # ignore Minimal Mistakes /test
+  - /docs # ignore Minimal Improvements /docs
+  - /test # ignore Minimal Improvements /test
 keep_files:
   - .git
   - .svn

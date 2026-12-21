@@ -1,226 +1,105 @@
 ---
 title: "Quick-Start Guide"
 permalink: /docs/quick-start-guide/
-excerpt: "How to quickly install and setup Minimal Mistakes for use with GitHub Pages."
-last_modified_at: 2026-12-10
+excerpt: "Install and configure Minimal Improvements for a Jekyll site."
+last_modified_at: 2026-12-21
 redirect_from:
   - /theme-setup/
 toc: true
 ---
 
-For Minimal Improvements, use the [remote theme method](#remote-theme-method)
-below. A separate RubyGems package is not yet published. The gem installation
-instructions on this page describe the upstream Minimal Mistakes theme.
-
-Minimal Mistakes has been developed as a [Gem-based theme](http://jekyllrb.com/docs/themes/) for easier use, and 100% compatible with GitHub Pages when used as a remote theme.
-
-**If you enjoy this theme, please consider [sponsoring me](https://github.com/sponsors/mmistakes) to continue developing and maintaining it.**
-
-[!["Buy Me A Coffee"](https://user-images.githubusercontent.com/1376749/120938564-50c59780-c6e1-11eb-814f-22a0399623c5.png)](https://www.buymeacoffee.com/mmistakes)
-
-[![Support via PayPal](https://cdn.jsdelivr.net/gh/twolfson/paypal-github-button@1.0.0/dist/button.svg)](https://www.paypal.me/mmistakes)
-{: style="margin-top: 0.5em;"}
+Minimal Improvements is a Jekyll theme based on [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes).
+Use a tagged remote theme release for a new or existing site. A separate
+RubyGems package has not yet been published.
 
 ## Installing the theme
 
-If you're running Jekyll v3.7+ and self-hosting you can quickly install the theme as a Ruby gem.
-
-[^structure]: See [**Structure** page]({{ "/docs/structure/" | relative_url }}) for a list of theme files and what they do.
-
-**ProTip:** Be sure to remove `/docs` and `/test` if you forked Minimal Mistakes. These folders contain documentation and test pages for the theme and you probably don't want them littering up your repo.
-{: .notice--info}
-
-**Note:** The theme uses the [jekyll-include-cache](https://github.com/benbalter/jekyll-include-cache) plugin which will need to be installed in your `Gemfile` and added to the `plugins` array of `_config.yml`. Otherwise you'll throw `Unknown tag 'include_cached'` errors at build.
-{: .notice--warning}
-
-### Gem-based method
-
-With Gem-based themes, directories such as the `assets`, `_layouts`, `_includes`, and `_sass` are stored in the theme’s gem, hidden from your immediate view. This allows for easier installation and updating as you don't have to manage any of the theme files. 
-
-To install as a Gem-based theme:
-
-1. Add the following to your `Gemfile`:
-
-   ```ruby
-   gem "minimal-mistakes-jekyll"
-   ```
-
-2. Fetch and update bundled gems by running the following [Bundler](https://bundler.io/) command:
-
-   ```bash
-   bundle
-   ```
-
-3. Set the `theme` in your project's Jekyll `_config.yml` file:
-
-   ```yaml
-   theme: minimal-mistakes-jekyll
-   ```
-
-To update the theme run `bundle update`.
-
 ### Remote theme method
 
-Remote themes are similar to Gem-based themes, but do not require `Gemfile` changes or whitelisting making them ideal for sites hosted with GitHub Pages.
-
-To install as a remote theme:
-
-1. Create/replace the contents of your `Gemfile` with the following:
+1. Install the theme's plugins alongside Jekyll in your site's `Gemfile`:
 
    ```ruby
    source "https://rubygems.org"
-
-   gem "github-pages", group: :jekyll_plugins
-   gem "jekyll-include-cache", group: :jekyll_plugins
+   gem "jekyll", ">= 3.7", "< 5.0"
+   gem "jekyll-remote-theme"
+   gem "jekyll-include-cache"
    ```
 
-2. Add `jekyll-remote-theme` and `jekyll-include-cache` to the `plugins` array of
-   your `_config.yml`. For sites using the `jekyll` gem instead of `github-pages`,
-   also add both plugins to your `Gemfile`.
+   If your site uses `github-pages`, keep that gem in place of `jekyll` and
+   retain any other plugins your site needs.
 
-3. Fetch and update bundled gems by running the following [Bundler](https://bundler.io/) command:
+2. Configure the theme in `_config.yml`:
 
-   ```bash
-   bundle
+   ```yaml
+   remote_theme: davorg/minimal-improvements@v{{ site.data.theme.version }}
+   plugins:
+     - jekyll-remote-theme
+     - jekyll-include-cache
    ```
 
-4. Add `remote_theme: "davorg/minimal-improvements@v{{ site.data.theme.version }}"` to your `_config.yml` file. Remove any other `theme:` or `remote_theme:` entry.
+   Remove any competing `theme:` or `remote_theme:` setting. Merge the plugin
+   list with your existing list rather than replacing plugins you still use.
 
-Pin to a [release tag](https://github.com/davorg/minimal-improvements/tags), as
-shown above, for reproducible builds. You can also specify a commit or use
-`davorg/minimal-improvements@main` to track development.
+3. Run `bundle install`, then `bundle exec jekyll serve` to preview your site.
 
-**Looking for an example?** Use the [Minimal Mistakes remote theme starter](https://github.com/mmistakes/mm-github-pages-starter/generate) for the quickest method of getting a GitHub Pages hosted site up and running. Generate a new repository from the starter, replace sample content with your own, and configure as needed.
-{: .notice--info}
+Pin to a [release tag](https://github.com/davorg/minimal-improvements/releases)
+for reproducible builds. Use `davorg/minimal-improvements@main` only when you
+want the development version.
 
+### Gem-based method
+
+The theme gem builds for local development but is not published to RubyGems.
+Use the remote theme method above for an ordinary site. Theme contributors can
+clone [this repository](https://github.com/davorg/minimal-improvements), run
+`bundle install`, then build the bundled test site:
+
+```sh
+bundle exec jekyll build --source test --config test/_config.yml
+```
+
+## Setup your site
+
+Keep your posts, pages, collections, data and assets. Use the theme's
+[configuration example](https://github.com/davorg/minimal-improvements/blob/main/_config.yml)
+as a reference, updating `title`, `url`, `baseurl` and author information for your
+site. See [Configuration]({{ "/docs/configuration/" | relative_url }}) for the
+available settings.
+
+Create an `index.html` with front matter such as:
+
+```yaml
 ---
-
-**Note:** Your Jekyll site should be viewable immediately at <http://USERNAME.github.io>. If it's not, you can force a rebuild by **Customizing Your Site** (see below for more details).
-{: .notice--warning}
-
-If you're hosting several Jekyll based sites under the same GitHub username you will have to use Project Pages instead of User Pages. Essentially you rename the repo to something other than **USERNAME.github.io** and create a `gh-pages` branch off of `master`. For more details on how to set things up check [GitHub's documentation](https://help.github.com/articles/user-organization-and-project-pages/).
-
-<figure>
-  <img src="{{ '/assets/images/mm-gh-pages.gif' | relative_url }}" alt="creating a new branch on GitHub">
-</figure>
-
-You can also install the theme by copying all of the theme files[^structure] into your project.
-
-To do so fork the [Minimal Mistakes theme](https://github.com/mmistakes/minimal-mistakes/fork), then rename the repo to **USERNAME.github.io** --- replacing **USERNAME** with your GitHub username.
-
-<figure>
-  <img src="{{ '/assets/images/mm-theme-fork-repo.png' | relative_url }}" alt="fork Minimal Mistakes">
-</figure>
-
-**GitHub Pages Alternatives:** Looking to host your site for free and install/update the theme painlessly? [Netlify][netlify-jekyll], [GitLab Pages][gitlab-jekyll], and [Continuous Integration (CI) services][ci-jekyll] have you covered. In most cases all you need to do is connect your repository to them, create a simple configuration file, and install the theme following the [Ruby Gem Method](#ruby-gem-method) above.
-{: .notice--info}
-
-[netlify-jekyll]: https://www.netlify.com/blog/2015/10/28/a-step-by-step-guide-jekyll-3.0-on-netlify/
-[gitlab-jekyll]: https://about.gitlab.com/2016/04/07/gitlab-pages-setup/
-[ci-jekyll]: https://jekyllrb.com/docs/deployment/automated/#continuous-integration-service
-
-### Remove the Unnecessary
-
-If you forked or downloaded the `minimal-mistakes-jekyll` repo you can safely remove the following folders and files:
-
-- `.editorconfig`
-- `.gitattributes`
-- `.github`
-- `/docs`
-- `/test`
-- `CHANGELOG.md`
-- `minimal-mistakes-jekyll.gemspec`
-- `README.md`
-- `screenshot-layouts.png`
-- `screenshot.png`
-
-**Note:** If forking the theme be sure to update `Gemfile` as well. The one found at the root of the project is for building the theme's Ruby gem and is missing dependencies. To properly setup a [`Gemfile`](https://github.com/mmistakes/minimal-mistakes/blob/master/docs/Gemfile) with the theme, consult the "[Install Dependencies](https://mmistakes.github.io/minimal-mistakes/docs/installation/#install-dependencies)" section.
-{: .notice--warning}
-
-## Setup Your Site
-
-Depending on the path you took installing Minimal Mistakes you'll setup things a little differently.
-
-**ProTip:** The source code and content files for this site can be found in the [`/docs` folder](https://github.com/mmistakes/minimal-mistakes/tree/master/docs) if you want to copy or learn from them.
-{: .notice--info}
-
-### Starting Fresh
-
-Starting with an empty folder and `Gemfile` you'll need to copy or re-create this [default `_config.yml`](https://github.com/mmistakes/minimal-mistakes/blob/master/_config.yml) file. For a full explanation of every setting be sure to read the [**Configuration**]({{ "/docs/configuration/" | relative_url }}) section.
-
-From `v4.5.0` onwards, Minimal Mistakes theme-gem comes bundled with the necessary data files for localization.
-They will be picked up automatically if you have the [`jekyll-data`](https://github.com/ashmaroli/jekyll-data) plugin installed.
-If you're hosting on GitHub Pages, you can copy the [`_data/ui-text.yml`][ui-text.yml] file into your repository for the localization feature to work.
-
-You'll need to create and edit these data files to customize them:
-
-- [`_data/ui-text.yml`][ui-text.yml] - UI text [documentation]({{ "/docs/ui-text/" | relative_url }})
-- [`_data/navigation.yml`][navigation.yml] - navigation [documentation]({{ "/docs/navigation/" | relative_url }})
-
-  [ui-text.yml]: https://github.com/mmistakes/minimal-mistakes/blob/master/_data/ui-text.yml
-  [navigation.yml]: https://github.com/mmistakes/minimal-mistakes/blob/master/_data/navigation.yml
-
-### Starting from `jekyll new`
-
-Scaffolding out a site with the `jekyll new` command requires you to modify a few files that it creates.
-
-Edit `_config.yml`. Then:
-
-- Replace `<site root>/index.md` with a modified [Minimal Mistakes `index.html`](https://github.com/mmistakes/minimal-mistakes/blob/master/index.html). Be sure to enable pagination if using the [`home` layout]({{ "/docs/layouts/#home-page" | relative_url }}) by adding the necessary lines to **_config.yml**.
-- Change `layout: post` in `_posts/0000-00-00-welcome-to-jekyll.markdown` to `layout: single`.
-- Remove `about.md`, or at the very least change `layout: page` to `layout: single` and remove references to `icon-github.html` (or [copy to your `_includes`](https://github.com/jekyll/minima/tree/master/_includes) if using it).
-
-### Migrating to Gem Version
-
-If you're migrating a site already using Minimal Mistakes and haven't customized any of the theme files things upgrading will be easier for you.
-
-Start by removing the following folders and any files within them: 
-
-```terminal
-├── _includes
-├── _layouts
-├── _sass
-├── assets
-|  ├── css
-|  ├── fonts
-|  └── js
-```
-
-You won't need these anymore as they're bundled with the theme gem --- unless you intend to [override them](https://jekyllrb.com/docs/themes/#overriding-theme-defaults).
-
-**Note:** When clearing out the `assets` folder be sure to leave any files you've added and need. This includes images, CSS, or JavaScript that aren't already [bundled in the theme](https://github.com/mmistakes/minimal-mistakes/tree/master/assets). 
-{: .notice--warning}
-
-From `v4.5.0` onwards, the default language files are read-in automatically via the [`jekyll-data`](https://github.com/ashmaroli/jekyll-data) plugin if it's installed. For sites hosted with GitHub Pages, you still need to copy the [`_data/ui-text.yml`][ui-text.yml] file because the `jekyll-data` plugin [is unsupported on GitHub Pages](https://docs.github.com/en/github/working-with-github-pages/about-github-pages-and-jekyll#plugins).
-
-If you customized any of these files leave them alone, and only remove the untouched ones. If done correctly your modified versions should [override](https://jekyllrb.com/docs/themes/#overriding-theme-defaults) the versions bundled with the theme and be used by Jekyll instead.
-
-#### Update Gemfile
-
-Replace `gem "github-pages` or `gem "jekyll"` with `gem "jekyll", "~> 3.5"`. You'll need the latest version of Jekyll[^update-jekyll] for Minimal Mistakes to work and load all of the theme's assets properly, this line forces Bundler to do that.
-
-[^update-jekyll]: You could also run `bundle update jekyll` to update Jekyll.
-
-Add the Minimal Mistakes theme gem: 
-
-```ruby
-gem "minimal-mistakes-jekyll"
-```
-
-When finished your `Gemfile` should look something like this:
-
-```ruby
-source "https://rubygems.org"
-
-gem "jekyll", "~> 3.7"
-gem "minimal-mistakes-jekyll"
-```
-
-Then run `bundle update` and add `theme: minimal-mistakes-jekyll` to your `_config.yml`.
-
-**v4 Breaking Change:** Paths for image headers, overlays, teasers, [galleries]({{ "/docs/helpers/#gallery" | relative_url }}), and [feature rows]({{ "/docs/helpers/#feature-row" | relative_url }}) have changed and now require a full path. Instead of just `image: filename.jpg` you'll need to use the full path eg: `image: /assets/images/filename.jpg`. The preferred location is now `/assets/images/` but can be placed elsewhere or externally hosted. This applies to image references in `_config.yml` and `author.yml` as well.
-{: .notice--danger}
-
+layout: home
 ---
+```
 
-That's it! If all goes well running `bundle exec jekyll serve` should spin-up your site.
+Use `layout: single` for posts and ordinary pages, or set it through
+[front matter defaults]({{ "/docs/configuration/#front-matter-defaults" | relative_url }}).
+The [home layout guide]({{ "/docs/layouts/#home-page-layout" | relative_url }})
+explains pagination, featured posts, cards and unpaginated post limits.
+
+Custom navigation belongs in `_data/navigation.yml`. Copy the theme's
+[UI text file](https://github.com/davorg/minimal-improvements/blob/main/_data/ui-text.yml)
+into your site if your build does not load theme data automatically or you need
+to customise translations.
+
+## Migrating from Minimal Mistakes
+
+Change the remote theme pin to Minimal Improvements and keep your existing
+configuration and content. The `minimal_mistakes_skin` setting and
+`minimal-mistakes` Sass imports remain supported. New sites can use
+`minimal_improvements_skin` and the `minimal-improvements` Sass entry point.
+
+Local layouts and includes override theme files. Review those overrides before
+removing any: keep custom behaviour and assets, and remove only copies that the
+theme can now supply. Additional CSS can usually move to
+`_sass/minimal-improvements/_custom.scss`; see
+[Stylesheets]({{ "/docs/stylesheets/" | relative_url }}).
+
+## Working from a source copy
+
+For extensive changes, [download](https://github.com/davorg/minimal-improvements/archive/refs/heads/main.zip)
+or fork this repository. The `/docs` and `/test` folders are theme examples,
+not content for your own site. Replace the theme-development `Gemfile` with your
+site's dependencies before removing `minimal-improvements-jekyll.gemspec`.
+Keep licence and attribution notices when redistributing theme code.

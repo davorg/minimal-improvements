@@ -9,6 +9,12 @@ toc: true
 toc_label: "Getting Started"
 ---
 
+This historical post describes an upstream Minimal Mistakes release. Use the
+[Minimal Improvements installation guide]({{ "/docs/quick-start-guide/" | relative_url }})
+for this theme.
+{: .notice--info}
+
+
 Hot on the heels of Jekyll v3.3.0 is a beta release of Minimal Mistakes... as a gemified theme.
 
 [`minimal-mistakes-jekyll`](https://rubygems.org/gems/minimal-mistakes-jekyll) can only be used with Jekyll proper. If you're hosting on GitHub Pages or using that gem the theme won't work. 3rd party themes haven't been white-listed so it's a no go for now.

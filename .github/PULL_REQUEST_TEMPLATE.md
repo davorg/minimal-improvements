@@ -3,8 +3,8 @@
   you've done the following:
 
   - DO NOT submit your own website content.
-    This repository is for the Minimal Mistakes Jekyll theme only.
-  - Read the contributing document at https://github.com/mmistakes/minimal-mistakes#contributing
+    This repository is for the Minimal Improvements Jekyll theme only.
+  - Read the contributing document at https://github.com/davorg/minimal-improvements/blob/main/.github/CONTRIBUTING.md
 -->
 
 <!--

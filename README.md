@@ -19,7 +19,9 @@ Keep any other plugins your site needs. Remove an existing `theme:` or competing
 
 Versioned releases are available from the [GitHub releases page](https://github.com/davorg/minimal-improvements/releases). We recommend pinning your site to a specific release rather than tracking the development branch (`main`).
 
-Most existing Minimal Mistakes configuration and layouts remain applicable. See the [upstream documentation](https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/). A separate RubyGems package is not yet provided.
+Most existing Minimal Mistakes configuration and layouts remain applicable. See
+the [Minimal Improvements quick-start guide](docs/_docs/01-quick-start-guide.md).
+A separate RubyGems package is not yet provided.
 
 ## Historical WordPress comments
 
@@ -135,6 +137,12 @@ favicon, Apple touch icon and manifest assets. Local links respect `baseurl`.
 See the [icon configuration guide](docs/_docs/05-configuration.md#icons-and-web-manifest).
 
 ## Site customization
+
+Choose a skin with `minimal_improvements_skin`. The legacy
+`minimal_mistakes_skin` setting remains supported; the new name takes precedence
+when both are set. New Sass entry points can import `minimal-improvements` and
+`minimal-improvements/skins/SKIN`. Existing `minimal-mistakes` imports and partial
+overrides continue to work. See the [upgrade guide](docs/_docs/04-upgrading.md#existing-names-and-customisations).
 
 Add site CSS rules in `_sass/minimal-improvements/_custom.scss` to use the theme's
 stylesheet entry point and selected skin without copying `main.scss`. Theme

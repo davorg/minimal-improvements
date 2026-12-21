@@ -5,7 +5,7 @@ permalink: "/docs/history/"
 excerpt: Change log of enhancements and bug fixes made to the theme.
 sidebar:
   nav: docs
-last_modified_at: '2026-12-21T10:43:29+00:00'
+last_modified_at: '2026-12-21T11:10:01+00:00'
 toc: false
 ---
 
@@ -26,6 +26,11 @@ For the upstream history of Minimal Mistakes, see [CHANGELOG.upstream.md](https:
 - Optional `_sass/minimal-improvements/_custom.scss` site stylesheet hook, loaded after the skin and theme with theme variables available.
 - Configurable icon, web manifest and theme-colour links through `head.icons`, `head.manifest` and `head.theme_color`.
 - Optional `home.post_limit` for unpaginated homepages and a configurable `home.archive_link` below the posts.
+- Preferred `minimal_improvements_skin` setting and `minimal-improvements` Sass entry points, with existing settings, imports and site overrides retained.
+
+### Changed
+
+- Updated current installation, upgrade and contribution guides, support links, and demo identity for Minimal Improvements. Upstream credits and historical documentation retain their original attribution.
 
 ## 0.6.2 - 2026-12-20
 
